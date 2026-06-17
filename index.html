@@ -1,0 +1,2233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Andrade - Hero Preview</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/f82c4998a08f1e9e_utopiatokyo2026.webflow.shared.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/swiper-bundle.min.css">
+  <style>
+    @import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap");
+
+    :root {
+      --la-dark: var(--_color---dark--dark, #14171f);
+      --la-light: var(--_color---light--light, #ebe5ce);
+      --la-red: var(--_color---red--red, #ff1919);
+      --la-body-font: var(--_typography---fonts--primary-font, "Satoshi", Arial, sans-serif);
+      --la-display-font: "Cormorant Garamond", Garamond, serif;
+      --la-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--la-dark);
+      color: #ffffff;
+      font-family: var(--la-body-font);
+    }
+
+    html.la-video-lock,
+    html.la-video-lock body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    html.la-video-lock body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .la-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 5rem;
+      padding: 1.25rem clamp(2rem, 5vw, 5rem);
+      color: #ffffff;
+      background: transparent;
+      transition: background-color 400ms var(--la-ease-out), backdrop-filter 400ms var(--la-ease-out);
+    }
+
+    .la-header.is-scrolled,
+    .la-header.is-menu-open {
+      background: rgba(20, 23, 31, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .la-header__brand {
+      display: inline-flex;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .la-header__logo {
+      width: 3.75rem;
+      height: auto;
+      color: currentColor;
+    }
+
+    .la-header__nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      font-family: var(--la-body-font);
+      font-size: 0.78rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .la-header__nav a {
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.84;
+      transition: opacity 240ms ease;
+    }
+
+    .la-header__nav a:hover {
+      opacity: 1;
+    }
+
+    .la-header__menu {
+      display: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      color: #ffffff;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 0;
+    }
+
+    .la-header__menu span {
+      display: block;
+      width: 1.1rem;
+      height: 1px;
+      margin: 0.28rem auto;
+      background: currentColor;
+      transition: transform 300ms var(--la-ease-out), opacity 300ms var(--la-ease-out);
+    }
+
+    .la-header.is-menu-open .la-header__menu span:first-child {
+      transform: translateY(0.29rem) rotate(45deg);
+    }
+
+    .la-header.is-menu-open .la-header__menu span:last-child {
+      transform: translateY(-0.29rem) rotate(-45deg);
+    }
+
+    .la-hero-scroll {
+      position: relative;
+      width: 100vw;
+      height: 200vh;
+      background: var(--la-dark);
+    }
+
+    .la-hero {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      color: #ffffff;
+      background: var(--la-dark);
+      isolation: isolate;
+      --la-hero-blur: 0px;
+      --la-content-opacity: 1;
+      --la-content-shift: 0px;
+    }
+
+    .la-hero__video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .la-hero__poster {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(255, 255, 255, 0.08), transparent 24%),
+        linear-gradient(120deg, #10131a 0%, #171a21 46%, #0f1117 100%);
+      opacity: 1;
+      transition: opacity 500ms var(--la-ease-out);
+    }
+
+    .la-hero__video {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 500ms var(--la-ease-out);
+    }
+
+    .la-hero.is-video-ready .la-hero__poster {
+      opacity: 0;
+    }
+
+    .la-hero.is-video-ready .la-hero__video {
+      opacity: 1;
+    }
+
+    .la-hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(20, 23, 31, 0.55) 0%,
+        rgba(20, 23, 31, 0.34) 42%,
+        rgba(20, 23, 31, 0) 100%
+      );
+      backdrop-filter: blur(var(--la-hero-blur));
+      -webkit-backdrop-filter: blur(var(--la-hero-blur));
+    }
+
+    .la-hero__content {
+      position: absolute;
+      z-index: 3;
+      top: 60%;
+      left: 0;
+      width: 100%;
+      max-width: 60%;
+      padding-left: clamp(2rem, 8vw, 8rem);
+      transform: translate3d(0, calc(-50% + var(--la-content-shift)), 0);
+      opacity: var(--la-content-opacity);
+      transition: opacity 260ms linear, transform 260ms linear;
+    }
+
+    .la-hero__label,
+    .la-hero__tagline,
+    .la-hero__scroll {
+      font-family: var(--la-body-font);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .la-hero__label {
+      margin-bottom: 1.1rem;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: clamp(0.78rem, 0.9vw, 0.95rem);
+      line-height: 1.2;
+    }
+
+    .la-hero__title {
+      margin: 0;
+      color: #ffffff;
+      font-family: var(--la-display-font);
+      font-weight: 700;
+      font-size: clamp(4rem, 8.4vw, 8.6rem);
+      line-height: 0.82;
+      letter-spacing: 0;
+      text-wrap: balance;
+      text-shadow: 0 0.08em 0.4em rgba(0, 0, 0, 0.2);
+    }
+
+    .la-hero__title span {
+      display: block;
+    }
+
+    .la-hero__tagline {
+      max-width: 33rem;
+      margin: 1.65rem 0 0;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: clamp(1rem, 1.2vw, 1.25rem);
+      line-height: 1.5;
+    }
+
+    .la-hero__actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .la-hero__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0 1.35rem;
+      color: #ffffff;
+      font-family: var(--la-body-font);
+      font-size: 0.88rem;
+      line-height: 1;
+      letter-spacing: 0;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      transition: transform 300ms var(--la-ease-out), background-color 300ms var(--la-ease-out), color 300ms var(--la-ease-out);
+    }
+
+    .la-hero__button:hover {
+      transform: translateY(-2px);
+    }
+
+    .la-hero__button--primary {
+      color: var(--la-dark);
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .la-hero__button--secondary {
+      background: transparent;
+    }
+
+    .la-hero__scroll {
+      position: absolute;
+      z-index: 3;
+      left: clamp(2rem, 8vw, 8rem);
+      bottom: clamp(2rem, 5vw, 4rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.78rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .la-hero__scroll svg {
+      width: 0.8rem;
+      height: 1.2rem;
+      animation: la-arrow-pulse 1.6s ease-in-out infinite;
+    }
+
+    .la-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: la-reveal 1.1s var(--la-ease-out) forwards;
+    }
+
+    .la-reveal[data-delay="0.2"] {
+      animation-delay: 0.2s;
+    }
+
+    .la-reveal[data-delay="0.5"] {
+      animation-delay: 0.5s;
+    }
+
+    .la-reveal[data-delay="0.8"] {
+      animation-delay: 0.8s;
+    }
+
+    .la-reveal[data-delay="1.1"] {
+      animation-delay: 1.1s;
+    }
+
+    .la-reveal[data-delay="1.4"] {
+      animation-delay: 1.4s;
+    }
+
+    .la-projects {
+      position: relative;
+      min-height: 100vh;
+      padding: clamp(6rem, 9vw, 9rem) clamp(1.25rem, 5vw, 5rem) clamp(5rem, 8vw, 8rem);
+      overflow: hidden;
+      color: var(--la-light);
+      background:
+        linear-gradient(rgba(20, 23, 31, 0.94), rgba(20, 23, 31, 0.98)),
+        url("assets/0586e46c40d5b6a5_69810f9f220beb18481f588c_grid-.svg");
+      border-top: 1px solid rgba(255, 25, 25, 0.32);
+      isolation: isolate;
+    }
+
+    .la-projects::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 84% 18%, rgba(255, 56, 49, 0.16), transparent 26rem),
+        linear-gradient(90deg, rgba(255, 253, 219, 0.05), transparent 36%);
+      opacity: 0.72;
+    }
+
+    .la-projects__intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4.75rem);
+    }
+
+    .la-projects__label {
+      margin-bottom: 1rem;
+      color: var(--la-red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .la-projects__title {
+      margin: 0;
+      max-width: 54rem;
+      font-family: var(--la-display-font);
+      font-size: clamp(3.4rem, 7vw, 8rem);
+      font-weight: 600;
+      line-height: 0.88;
+      letter-spacing: 0;
+      color: #fffddb;
+    }
+
+    .la-projects__title span,
+    .la-projects__label {
+      display: block;
+    }
+
+    .la-projects.has-projects-motion .la-projects__title span,
+    .la-projects.has-projects-motion .la-projects__label {
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(1.25rem);
+    }
+
+    .la-projects__count {
+      color: rgba(255, 253, 219, 0.44);
+      font-family: var(--la-display-font);
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 300;
+      line-height: 0.82;
+    }
+
+    .la-projects__stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 28vw);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: stretch;
+    }
+
+    .la-projects__visual {
+      position: relative;
+      min-height: 72vh;
+      overflow: hidden;
+      border: 1px solid rgba(255, 253, 219, 0.14);
+      background: rgba(255, 253, 219, 0.04);
+    }
+
+    .la-projects__swiper,
+    .la-projects__slide,
+    .la-projects__image {
+      width: 100%;
+      height: 100%;
+    }
+
+    .la-projects__slide {
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      filter: blur(10px);
+      transform: scale(1.045);
+      transition: opacity 900ms var(--la-ease-out), filter 900ms var(--la-ease-out), transform 1200ms var(--la-ease-out);
+    }
+
+    .la-projects__slide.swiper-slide-active,
+    .la-projects__slide.is-active {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    .la-projects__image {
+      display: block;
+      object-fit: cover;
+    }
+
+    .la-projects__visual::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 48%;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(20, 23, 31, 0.74), transparent);
+    }
+
+    .la-projects__nav {
+      position: absolute;
+      left: clamp(1rem, 2vw, 2rem);
+      bottom: clamp(1rem, 2vw, 2rem);
+      z-index: 3;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .la-projects__nav button {
+      width: 3.15rem;
+      height: 3.15rem;
+      padding: 0;
+      color: rgba(255, 253, 219, 0.58);
+      font-family: var(--la-display-font);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1;
+      background: rgba(20, 23, 31, 0.32);
+      border: 1px solid rgba(255, 253, 219, 0.18);
+      border-radius: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease;
+    }
+
+    .la-projects__nav button:hover,
+    .la-projects__nav button.is-active {
+      color: #181616;
+      background: #fffddb;
+      border-color: #fffddb;
+    }
+
+    .la-projects__panel {
+      position: relative;
+      display: flex;
+      min-height: 72vh;
+      padding: clamp(1.5rem, 3vw, 3rem);
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 253, 219, 0.22);
+      border-bottom: 1px solid rgba(255, 253, 219, 0.22);
+      background: linear-gradient(180deg, rgba(255, 253, 219, 0.055), rgba(255, 253, 219, 0.018));
+    }
+
+    .la-projects__meta {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .la-projects__number {
+      color: var(--la-red);
+      font-family: var(--la-display-font);
+      font-size: clamp(4.5rem, 7vw, 7.25rem);
+      font-weight: 300;
+      line-height: 0.8;
+    }
+
+    .la-projects__name {
+      margin: 0;
+      max-width: 9em;
+      color: #fffddb;
+      font-family: var(--la-display-font);
+      font-size: clamp(2.5rem, 4vw, 4.7rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    .la-projects__category {
+      margin: 0;
+      color: rgba(255, 253, 219, 0.68);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-projects__description {
+      max-width: 20rem;
+      margin: 0;
+      color: rgba(255, 253, 219, 0.78);
+      font-size: clamp(1rem, 1.15vw, 1.18rem);
+      line-height: 1.45;
+    }
+
+    .la-projects__area {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+      color: rgba(255, 253, 219, 0.56);
+      border-top: 1px solid rgba(255, 253, 219, 0.14);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-projects__area strong {
+      color: #fffddb;
+      font-size: 1rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .la-projects__panel [data-project-field] {
+      will-change: transform, opacity;
+    }
+
+    .la-section {
+      position: relative;
+      padding: clamp(6rem, 10vw, 11rem) clamp(1.25rem, 5vw, 5rem);
+      overflow: hidden;
+      color: #fffddb;
+      background: #181616;
+      border-top: 1px solid rgba(255, 253, 219, 0.1);
+      isolation: isolate;
+    }
+
+    .la-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255, 253, 219, 0.035), transparent 34%),
+        linear-gradient(rgba(255, 253, 219, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 253, 219, 0.045) 1px, transparent 1px);
+      background-size: auto, 6rem 6rem, 6rem 6rem;
+      opacity: 0.55;
+    }
+
+    .la-section--cream {
+      color: #181616;
+      background: #fffddb;
+      border-top-color: rgba(24, 22, 22, 0.16);
+    }
+
+    .la-section--cream::before {
+      background:
+        linear-gradient(90deg, rgba(255, 56, 49, 0.08), transparent 34%),
+        linear-gradient(rgba(24, 22, 22, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 22, 22, 0.08) 1px, transparent 1px);
+      opacity: 0.38;
+    }
+
+    .la-section__inner {
+      width: min(100%, 120rem);
+      margin: 0 auto;
+    }
+
+    .la-section__eyebrow {
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--la-red);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .la-section__title {
+      margin: 0;
+      font-family: var(--la-display-font);
+      font-size: clamp(3.4rem, 7vw, 8.5rem);
+      font-weight: 600;
+      line-height: 0.88;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .la-section__lead {
+      margin: 0;
+      color: rgba(255, 253, 219, 0.72);
+      font-size: clamp(1.02rem, 1.35vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    .la-section--cream .la-section__lead {
+      color: rgba(24, 22, 22, 0.68);
+    }
+
+    .la-section__cta {
+      display: inline-flex;
+      min-height: 3.6rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.55rem;
+      color: #181616;
+      background: #fffddb;
+      border: 1px solid #fffddb;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+      transition: color 280ms ease, background-color 280ms ease, border-color 280ms ease;
+    }
+
+    .la-section__cta:hover {
+      color: #fffddb;
+      background: transparent;
+    }
+
+    .la-section__cta--dark {
+      color: #fffddb;
+      background: #181616;
+      border-color: #181616;
+    }
+
+    .la-section__cta--dark:hover {
+      color: #181616;
+      background: transparent;
+    }
+
+    .la-studio__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(24rem, 0.72fr);
+      gap: clamp(2rem, 6vw, 7rem);
+      align-items: end;
+    }
+
+    .la-studio__copy {
+      display: grid;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .la-studio__statement {
+      max-width: 66rem;
+    }
+
+    .la-studio__body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(14rem, 0.42fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .la-studio__metrics {
+      display: grid;
+      gap: 1px;
+      background: rgba(255, 253, 219, 0.14);
+      border: 1px solid rgba(255, 253, 219, 0.14);
+    }
+
+    .la-studio__metric {
+      padding: 1.5rem;
+      background: rgba(24, 22, 22, 0.72);
+    }
+
+    .la-studio__metric strong {
+      display: block;
+      color: #fffddb;
+      font-family: var(--la-display-font);
+      font-size: clamp(2.4rem, 4vw, 4.6rem);
+      font-weight: 300;
+      line-height: 0.9;
+    }
+
+    .la-studio__metric span {
+      display: block;
+      margin-top: 0.7rem;
+      color: rgba(255, 253, 219, 0.6);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-studio__portrait {
+      position: relative;
+      min-height: 72vh;
+      border: 1px solid rgba(255, 253, 219, 0.14);
+      overflow: hidden;
+      background: rgba(255, 253, 219, 0.05);
+    }
+
+    .la-studio__portrait img,
+    .la-signature__image img,
+    .la-proof__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .la-studio__portrait::after {
+      content: "Lucas Andrade";
+      position: absolute;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      color: rgba(255, 253, 219, 0.74);
+      font-family: var(--la-display-font);
+      font-size: clamp(2.2rem, 4vw, 4.8rem);
+      line-height: 0.9;
+    }
+
+    .la-process__head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 0.55fr);
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: end;
+      margin-bottom: clamp(3rem, 7vw, 7rem);
+    }
+
+    .la-process__steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid rgba(24, 22, 22, 0.24);
+      border-left: 1px solid rgba(24, 22, 22, 0.24);
+    }
+
+    .la-process__step {
+      display: flex;
+      min-height: 25rem;
+      padding: clamp(1.25rem, 2.2vw, 2rem);
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(24, 22, 22, 0.24);
+      border-bottom: 1px solid rgba(24, 22, 22, 0.24);
+      transition: background-color 320ms ease, color 320ms ease;
+    }
+
+    .la-process__step:hover {
+      color: #fffddb;
+      background: #181616;
+    }
+
+    .la-process__step-number {
+      color: var(--la-red);
+      font-family: var(--la-display-font);
+      font-size: clamp(2.8rem, 4.4vw, 5.6rem);
+      font-weight: 300;
+      line-height: 0.78;
+    }
+
+    .la-process__step h3 {
+      margin: 0;
+      max-width: 9rem;
+      font-family: var(--la-display-font);
+      font-size: clamp(2rem, 2.4vw, 3rem);
+      font-weight: 600;
+      line-height: 0.94;
+    }
+
+    .la-process__step p {
+      margin: 1.4rem 0 0;
+      color: currentColor;
+      opacity: 0.68;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .la-signature__layout {
+      display: grid;
+      grid-template-columns: minmax(18rem, 0.48fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: start;
+    }
+
+    .la-signature__sticky {
+      position: sticky;
+      top: 7rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .la-signature__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255, 253, 219, 0.12);
+      border: 1px solid rgba(255, 253, 219, 0.12);
+    }
+
+    .la-signature__item {
+      min-height: 23rem;
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      background: rgba(24, 22, 22, 0.78);
+    }
+
+    .la-signature__item--image {
+      padding: 0;
+    }
+
+    .la-signature__image {
+      height: 100%;
+      min-height: 23rem;
+      overflow: hidden;
+    }
+
+    .la-signature__item span {
+      color: var(--la-red);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-signature__item h3 {
+      max-width: 13rem;
+      margin: 2.2rem 0 0;
+      font-family: var(--la-display-font);
+      font-size: clamp(2.35rem, 3.6vw, 4.8rem);
+      font-weight: 600;
+      line-height: 0.88;
+    }
+
+    .la-signature__item p {
+      max-width: 19rem;
+      margin: 1.4rem 0 0;
+      color: rgba(255, 253, 219, 0.68);
+      line-height: 1.55;
+    }
+
+    .la-proof__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(22rem, 0.56fr);
+      gap: clamp(2rem, 6vw, 7rem);
+      align-items: center;
+    }
+
+    .la-proof__quote {
+      margin: clamp(2.5rem, 5vw, 5rem) 0 0;
+      font-family: var(--la-display-font);
+      font-size: clamp(2.5rem, 5vw, 6.2rem);
+      font-weight: 300;
+      line-height: 0.95;
+      text-wrap: balance;
+    }
+
+    .la-proof__source {
+      margin-top: 2rem;
+      color: rgba(24, 22, 22, 0.58);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-proof__stack {
+      display: grid;
+      gap: 1px;
+      background: rgba(24, 22, 22, 0.16);
+      border: 1px solid rgba(24, 22, 22, 0.16);
+    }
+
+    .la-proof__item {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+      padding: 1.5rem;
+      background: rgba(255, 253, 219, 0.84);
+    }
+
+    .la-proof__item strong {
+      color: var(--la-red);
+      font-family: var(--la-display-font);
+      font-size: 2.5rem;
+      font-weight: 300;
+      line-height: 0.85;
+    }
+
+    .la-proof__item h3 {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-proof__item p {
+      margin: 0.55rem 0 0;
+      color: rgba(24, 22, 22, 0.66);
+      line-height: 1.45;
+    }
+
+    .la-proof__image {
+      height: 34rem;
+      margin-top: 1px;
+      overflow: hidden;
+      border: 1px solid rgba(24, 22, 22, 0.16);
+    }
+
+    .la-contact {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+    }
+
+    .la-contact__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.58fr);
+      gap: clamp(2rem, 6vw, 7rem);
+      align-items: stretch;
+    }
+
+    .la-contact__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4rem;
+      min-height: 70vh;
+    }
+
+    .la-contact__title {
+      max-width: 70rem;
+      margin: 0;
+      font-family: var(--la-display-font);
+      font-size: clamp(4rem, 9vw, 11rem);
+      font-weight: 600;
+      line-height: 0.82;
+      letter-spacing: 0;
+    }
+
+    .la-contact__details {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255, 253, 219, 0.12);
+      border: 1px solid rgba(255, 253, 219, 0.12);
+    }
+
+    .la-contact__detail {
+      padding: 1.25rem;
+      background: rgba(24, 22, 22, 0.76);
+    }
+
+    .la-contact__detail span {
+      display: block;
+      margin-bottom: 0.8rem;
+      color: var(--la-red);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-contact__detail a,
+    .la-contact__detail p {
+      margin: 0;
+      color: #fffddb;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .la-contact__panel {
+      display: grid;
+      align-content: space-between;
+      gap: 2.5rem;
+      padding: clamp(1.5rem, 3vw, 3rem);
+      color: #181616;
+      background: #fffddb;
+    }
+
+    .la-contact__panel h3 {
+      max-width: 10em;
+      margin: 0;
+      font-family: var(--la-display-font);
+      font-size: clamp(2.8rem, 5vw, 5.8rem);
+      font-weight: 600;
+      line-height: 0.88;
+    }
+
+    .la-contact__panel p {
+      margin: 1.5rem 0 0;
+      color: rgba(24, 22, 22, 0.68);
+      line-height: 1.55;
+    }
+
+    .la-contact__fields {
+      display: grid;
+      gap: 1px;
+      background: rgba(24, 22, 22, 0.18);
+      border: 1px solid rgba(24, 22, 22, 0.18);
+    }
+
+    .la-contact__field {
+      display: flex;
+      min-height: 4.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 1.1rem;
+      color: rgba(24, 22, 22, 0.62);
+      background: #fffddb;
+      font-size: 0.84rem;
+    }
+
+    .la-contact__field strong {
+      color: #181616;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .la-contact__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    [data-luxe-reveal] {
+      will-change: transform, opacity, clip-path;
+    }
+
+    @keyframes la-reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes la-arrow-pulse {
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.55;
+      }
+
+      50% {
+        transform: translateY(7px);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 1280px) {
+      .la-hero__content {
+        max-width: 70%;
+      }
+
+      .la-hero__title {
+        font-size: clamp(3.5rem, 8.4vw, 6.8rem);
+      }
+
+      .la-projects__stage {
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 32vw);
+      }
+
+      .la-projects__visual,
+      .la-projects__panel {
+        min-height: 66vh;
+      }
+
+      .la-studio__grid,
+      .la-process__head,
+      .la-signature__layout,
+      .la-proof__layout,
+      .la-contact__layout {
+        grid-template-columns: 1fr;
+      }
+
+      .la-studio__portrait,
+      .la-contact__copy {
+        min-height: 58vh;
+      }
+
+      .la-process__steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .la-signature__sticky {
+        position: relative;
+        top: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .la-header {
+        min-height: 4.5rem;
+        padding: 1rem 1.25rem;
+      }
+
+      .la-header__menu {
+        display: block;
+      }
+
+      .la-header__nav {
+        position: absolute;
+        top: 100%;
+        right: 1rem;
+        display: grid;
+        gap: 0;
+        min-width: 12rem;
+        padding: 0.75rem 0;
+        background: rgba(20, 23, 31, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-0.5rem);
+        transition: opacity 260ms ease, transform 260ms var(--la-ease-out);
+      }
+
+      .la-header.is-menu-open .la-header__nav {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .la-header__nav a {
+        padding: 0.9rem 1rem;
+      }
+
+      .la-hero__content {
+        max-width: 90%;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .la-hero__title {
+        font-size: clamp(3.25rem, 12vw, 5rem);
+        line-height: 0.86;
+      }
+
+      .la-hero__actions {
+        flex-direction: column;
+        align-items: flex-start;
+        width: min(100%, 17rem);
+      }
+
+      .la-hero__button {
+        width: 100%;
+      }
+
+      .la-hero__scroll {
+        left: 1.25rem;
+      }
+
+      .la-projects {
+        padding: 5.5rem 1rem 4rem;
+      }
+
+      .la-projects__intro {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2.25rem;
+      }
+
+      .la-projects__title {
+        font-size: clamp(3rem, 13vw, 4.25rem);
+      }
+
+      .la-projects__count {
+        display: none;
+      }
+
+      .la-projects__stage {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .la-projects__visual {
+        min-height: auto;
+        aspect-ratio: 4 / 5;
+      }
+
+      .la-projects__nav {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        justify-content: space-between;
+      }
+
+      .la-projects__nav button {
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 1.2rem;
+      }
+
+      .la-projects__panel {
+        min-height: auto;
+        gap: 2.75rem;
+        padding: 1.5rem 0 0;
+        border-top: 0;
+        background: transparent;
+      }
+
+      .la-projects__number {
+        font-size: 4.2rem;
+      }
+
+      .la-projects__name {
+        max-width: 100%;
+        font-size: clamp(2.65rem, 13vw, 4rem);
+      }
+
+      .la-section {
+        padding: 5rem 1rem;
+      }
+
+      .la-section__title {
+        font-size: clamp(3rem, 13vw, 4.75rem);
+      }
+
+      .la-studio__body,
+      .la-process__steps,
+      .la-signature__grid,
+      .la-proof__item,
+      .la-contact__details {
+        grid-template-columns: 1fr;
+      }
+
+      .la-studio__portrait {
+        min-height: auto;
+        aspect-ratio: 4 / 5;
+      }
+
+      .la-studio__portrait::after {
+        right: 1rem;
+        bottom: 1rem;
+      }
+
+      .la-process__head {
+        margin-bottom: 2.5rem;
+      }
+
+      .la-process__step {
+        min-height: 18rem;
+      }
+
+      .la-signature__item,
+      .la-signature__image {
+        min-height: 19rem;
+      }
+
+      .la-proof__quote {
+        font-size: clamp(2.45rem, 12vw, 4.2rem);
+      }
+
+      .la-proof__image {
+        height: auto;
+        aspect-ratio: 4 / 5;
+      }
+
+      .la-contact {
+        min-height: auto;
+      }
+
+      .la-contact__copy {
+        min-height: auto;
+      }
+
+      .la-contact__title {
+        font-size: clamp(4rem, 18vw, 6rem);
+      }
+
+      .la-contact__actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .la-section__cta {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .la-hero-scroll {
+        height: 100vh;
+        height: 100svh;
+      }
+
+      .la-hero {
+        position: relative;
+      }
+
+      .la-hero__video {
+        display: none;
+      }
+
+      .la-reveal,
+      .la-hero__scroll svg {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .la-header,
+      .la-header__nav,
+      .la-header__menu span,
+      .la-hero__content,
+      .la-hero__button,
+      .la-projects__slide,
+      .la-projects__nav button {
+        transition: none;
+      }
+
+      .la-projects__title span,
+      .la-projects__label {
+        clip-path: none;
+        transform: none;
+      }
+
+      .la-projects__slide {
+        filter: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="la-header" data-la-header>
+    <a class="la-header__brand" href="/" aria-label="Lucas Andrade">
+      <svg class="la-header__logo" viewBox="0 0 92 38" fill="none" aria-hidden="true">
+        <path d="M8 5V33H28" stroke="currentColor" stroke-width="1.5"></path>
+        <path d="M42 33L54 5L66 33" stroke="currentColor" stroke-width="1.5"></path>
+        <path d="M47 22H61" stroke="currentColor" stroke-width="1.5"></path>
+        <path d="M78 5V33" stroke="currentColor" stroke-width="1.5" opacity="0.42"></path>
+      </svg>
+    </a>
+
+    <button class="la-header__menu" type="button" aria-label="Abrir menu" aria-expanded="false" data-la-menu-button>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="la-header__nav" aria-label="Navegação principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#estudio">Estúdio</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="la-hero-scroll" data-la-hero-scroll>
+      <div class="la-hero" data-la-hero>
+        <div class="la-hero__poster" aria-hidden="true"></div>
+
+        <video
+          class="la-hero__video"
+          data-la-hero-video
+          data-desktop-src="raw_files/herodesk.mp4"
+          data-mobile-src="raw_files/heromob.mp4"
+          preload="auto"
+          muted
+          playsinline
+          aria-hidden="true"
+        ></video>
+
+        <div class="la-hero__overlay" aria-hidden="true"></div>
+
+        <div class="la-hero__content" data-la-hero-content>
+          <div class="la-hero__label la-reveal" data-delay="0.2">São Paulo · Desde 2015</div>
+
+          <h1 class="la-hero__title la-reveal" data-delay="0.5">
+            <span>Espaços que</span>
+            <span>falam antes</span>
+            <span>de você entrar.</span>
+          </h1>
+
+          <p class="la-hero__tagline la-reveal" data-delay="0.8">
+            Arquitetura de interiores de alto padrão — onde cada detalhe é uma decisão.
+          </p>
+
+          <div class="la-hero__actions la-reveal" data-delay="1.1">
+            <a class="la-hero__button la-hero__button--primary" href="#projetos">Ver Projetos</a>
+            <a class="la-hero__button la-hero__button--secondary" href="#estudio">Conheça o Estúdio</a>
+          </div>
+        </div>
+
+        <div class="la-hero__scroll la-reveal" data-delay="1.4">
+          <span>role para descobrir</span>
+          <svg viewBox="0 0 12 24" fill="none" aria-hidden="true">
+            <path d="M6 2V21" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+            <path d="M2 17L6 21L10 17" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="la-projects" id="projetos" aria-labelledby="la-projects-title" data-projects-section>
+      <div class="la-projects__intro">
+        <div>
+          <div class="la-projects__label" data-projects-reveal>PORTFÓLIO SELECIONADO</div>
+          <h2 class="la-projects__title" id="la-projects-title">
+            <span data-projects-reveal>Cada projeto,</span>
+            <span data-projects-reveal>uma história única.</span>
+          </h2>
+        </div>
+        <div class="la-projects__count" aria-hidden="true">05</div>
+      </div>
+
+      <div class="la-projects__stage">
+        <div class="la-projects__visual">
+          <div class="swiper la-projects__swiper" data-projects-swiper>
+            <div class="swiper-wrapper">
+              <div class="swiper-slide la-projects__slide is-active" data-project-slide="0">
+                <img class="la-projects__image" src="assets/raw_files/projeto1.png" alt="Apartamento Jardins com interiores em estilo japandi em São Paulo" width="1448" height="1086" loading="lazy">
+              </div>
+              <div class="swiper-slide la-projects__slide" data-project-slide="1">
+                <img class="la-projects__image" src="assets/raw_files/projeto2.png" alt="Casa Alto de Pinheiros com concreto, aço e madeira em linguagem contemporânea" width="1448" height="1086" loading="lazy">
+              </div>
+              <div class="swiper-slide la-projects__slide" data-project-slide="2">
+                <img class="la-projects__image" src="assets/raw_files/projeto3.png" alt="Suíte Master Itaim com composição minimalista de alto padrão" width="1448" height="1086" loading="lazy">
+              </div>
+              <div class="swiper-slide la-projects__slide" data-project-slide="3">
+                <img class="la-projects__image" src="assets/raw_files/projeto4.png" alt="Escritório Faria Lima com atmosfera corporativa premium" width="1448" height="1086" loading="lazy">
+              </div>
+              <div class="swiper-slide la-projects__slide" data-project-slide="4">
+                <img class="la-projects__image" src="assets/raw_files/projeto5.png" alt="Spa Morumbi com banheiro de luxo e atmosfera wellness" width="1448" height="1086" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="la-projects__nav" aria-label="Selecionar projeto">
+            <button class="is-active" type="button" data-project-nav="0" aria-label="Ver projeto 01">01</button>
+            <button type="button" data-project-nav="1" aria-label="Ver projeto 02">02</button>
+            <button type="button" data-project-nav="2" aria-label="Ver projeto 03">03</button>
+            <button type="button" data-project-nav="3" aria-label="Ver projeto 04">04</button>
+            <button type="button" data-project-nav="4" aria-label="Ver projeto 05">05</button>
+          </div>
+        </div>
+
+        <aside class="la-projects__panel" aria-live="polite">
+          <div class="la-projects__meta">
+            <div class="la-projects__number" data-project-field="number">01</div>
+            <h3 class="la-projects__name" data-project-field="name">Apartamento Jardins</h3>
+            <p class="la-projects__category" data-project-field="category">Residencial · Alto Padrão</p>
+          </div>
+
+          <p class="la-projects__description" data-project-field="description">
+            Equilíbrio entre o minimalismo japonês e o calor brasileiro.
+          </p>
+
+          <div class="la-projects__area">
+            <span>Metragem</span>
+            <strong data-project-field="area">280 m²</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="la-section la-studio" id="estudio" aria-labelledby="la-studio-title">
+      <div class="la-section__inner la-studio__grid">
+        <div class="la-studio__copy">
+          <div class="la-studio__statement" data-luxe-reveal>
+            <span class="la-section__eyebrow">ESTÚDIO</span>
+            <h2 class="la-section__title" id="la-studio-title">Arquitetura para quem entende que morar bem é uma forma de precisão.</h2>
+          </div>
+
+          <div class="la-studio__body">
+            <p class="la-section__lead" data-luxe-reveal>
+              Lucas Andrade conduz projetos residenciais e corporativos de alto padrão com uma obsessão rara: transformar desejo, rotina e patrimônio em ambientes silenciosamente memoráveis.
+            </p>
+
+            <div class="la-studio__metrics" aria-label="Métricas do estúdio">
+              <div class="la-studio__metric" data-luxe-reveal>
+                <strong>11</strong>
+                <span>anos desenhando interiores sob medida</span>
+              </div>
+              <div class="la-studio__metric" data-luxe-reveal>
+                <strong>42</strong>
+                <span>projetos autorais entregues em São Paulo</span>
+              </div>
+              <div class="la-studio__metric" data-luxe-reveal>
+                <strong>1:1</strong>
+                <span>acompanhamento direto do arquiteto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="la-studio__portrait" data-luxe-reveal>
+          <img src="assets/raw_files/projeto2.jpg" alt="Interior residencial de alto padrão assinado pelo estúdio Lucas Andrade" width="1448" height="1086" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="la-section la-section--cream la-process" id="processo" aria-labelledby="la-process-title">
+      <div class="la-section__inner">
+        <div class="la-process__head">
+          <div data-luxe-reveal>
+            <span class="la-section__eyebrow">PROCESSO</span>
+            <h2 class="la-section__title" id="la-process-title">Um método claro para uma obra sem ruído.</h2>
+          </div>
+          <p class="la-section__lead" data-luxe-reveal>
+            Cada decisão nasce de estratégia, proporção e curadoria. O cliente acompanha tudo com clareza, sem perder tempo com excesso de opções ou improvisos de obra.
+          </p>
+        </div>
+
+        <div class="la-process__steps">
+          <article class="la-process__step" data-luxe-reveal>
+            <span class="la-process__step-number">01</span>
+            <div>
+              <h3>Imersão privada</h3>
+              <p>Rotina, repertório, coleção pessoal, prioridades e orçamento são traduzidos em direção criativa.</p>
+            </div>
+          </article>
+          <article class="la-process__step" data-luxe-reveal>
+            <span class="la-process__step-number">02</span>
+            <div>
+              <h3>Conceito autoral</h3>
+              <p>Volumetria, atmosfera, layout e materiais ganham uma narrativa única para o imóvel.</p>
+            </div>
+          </article>
+          <article class="la-process__step" data-luxe-reveal>
+            <span class="la-process__step-number">03</span>
+            <div>
+              <h3>Projeto executivo</h3>
+              <p>Detalhamento técnico preciso para marcenaria, iluminação, acabamentos e compatibilizações.</p>
+            </div>
+          </article>
+          <article class="la-process__step" data-luxe-reveal>
+            <span class="la-process__step-number">04</span>
+            <div>
+              <h3>Curadoria completa</h3>
+              <p>Peças, fornecedores e materiais são selecionados para elevar valor, conforto e permanência.</p>
+            </div>
+          </article>
+          <article class="la-process__step" data-luxe-reveal>
+            <span class="la-process__step-number">05</span>
+            <div>
+              <h3>Entrega assistida</h3>
+              <p>Acompanhamento estético da implantação para garantir que o conceito chegue intacto ao espaço.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="la-section la-signature" aria-labelledby="la-signature-title">
+      <div class="la-section__inner la-signature__layout">
+        <div class="la-signature__sticky" data-luxe-reveal>
+          <span class="la-section__eyebrow">ASSINATURA</span>
+          <h2 class="la-section__title" id="la-signature-title">Luxo que não precisa se explicar.</h2>
+          <p class="la-section__lead">
+            A diferença está no que permanece depois do impacto inicial: silêncio visual, materiais honestos, iluminação precisa e detalhes que envelhecem bem.
+          </p>
+        </div>
+
+        <div class="la-signature__grid">
+          <article class="la-signature__item" data-luxe-reveal>
+            <span>01 / Matéria</span>
+            <h3>Texturas naturais</h3>
+            <p>Pedras, madeiras, linho, metal e superfícies artesanais são escolhidos pela presença, não pela tendência.</p>
+          </article>
+          <article class="la-signature__item la-signature__item--image" data-luxe-reveal>
+            <figure class="la-signature__image">
+              <img src="assets/raw_files/projeto5.jpg" alt="Banheiro spa de luxo com atmosfera de bem-estar" width="1448" height="1086" loading="lazy">
+            </figure>
+          </article>
+          <article class="la-signature__item la-signature__item--image" data-luxe-reveal>
+            <figure class="la-signature__image">
+              <img src="assets/raw_files/projeto3.jpg" alt="Suíte master minimalista com luz natural e desenho sob medida" width="1448" height="1086" loading="lazy">
+            </figure>
+          </article>
+          <article class="la-signature__item" data-luxe-reveal>
+            <span>02 / Luz</span>
+            <h3>Cenas de iluminação</h3>
+            <p>A luz é pensada como arquitetura: valoriza volumes, controla intimidade e muda a percepção do espaço ao longo do dia.</p>
+          </article>
+          <article class="la-signature__item" data-luxe-reveal>
+            <span>03 / Proporção</span>
+            <h3>Ambientes sem excesso</h3>
+            <p>O projeto elimina o ruído para que cada peça tenha função, respiro e presença.</p>
+          </article>
+          <article class="la-signature__item" data-luxe-reveal>
+            <span>04 / Execução</span>
+            <h3>Detalhe como patrimônio</h3>
+            <p>Desenhos técnicos e compatibilização reduzem retrabalho, protegem investimento e elevam acabamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="la-section la-section--cream la-proof" aria-labelledby="la-proof-title">
+      <div class="la-section__inner la-proof__layout">
+        <div data-luxe-reveal>
+          <span class="la-section__eyebrow">PROVA PRIVADA</span>
+          <h2 class="la-section__title" id="la-proof-title">Clientes que não compram decoração. Compram confiança.</h2>
+          <blockquote class="la-proof__quote">
+            “A casa ficou sofisticada sem perder a nossa intimidade. Foi o primeiro projeto em que cada reunião economizou tempo, não criou dúvida.”
+          </blockquote>
+          <p class="la-proof__source">Cliente residencial · Jardins, São Paulo</p>
+        </div>
+
+        <div>
+          <div class="la-proof__stack">
+            <article class="la-proof__item" data-luxe-reveal>
+              <strong>92%</strong>
+              <div>
+                <h3>Projetos por indicação</h3>
+                <p>A maior parte dos novos contratos nasce dentro da rede de clientes atendidos.</p>
+              </div>
+            </article>
+            <article class="la-proof__item" data-luxe-reveal>
+              <strong>0</strong>
+              <div>
+                <h3>Pacotes prontos</h3>
+                <p>Cada briefing é tratado como uma tese própria, sem catálogo, fórmula ou repetição estética.</p>
+              </div>
+            </article>
+            <article class="la-proof__item" data-luxe-reveal>
+              <strong>14</strong>
+              <div>
+                <h3>Fornecedores curados</h3>
+                <p>Rede enxuta de marcenaria, marmoraria, iluminação, arte e mobiliário sob medida.</p>
+              </div>
+            </article>
+          </div>
+          <figure class="la-proof__image" data-luxe-reveal>
+            <img src="assets/raw_files/projeto1.jpg" alt="Apartamento Jardins com composição sofisticada e minimalista" width="1448" height="1086" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="la-section la-contact" id="contato" aria-labelledby="la-contact-title">
+      <div class="la-section__inner la-contact__layout">
+        <div class="la-contact__copy" data-luxe-reveal>
+          <div>
+            <span class="la-section__eyebrow">CONVITE</span>
+            <h2 class="la-contact__title" id="la-contact-title">Vamos desenhar o próximo endereço.</h2>
+          </div>
+
+          <div class="la-contact__details">
+            <div class="la-contact__detail">
+              <span>Atendimento</span>
+              <p>São Paulo · Capital e interior</p>
+            </div>
+            <div class="la-contact__detail">
+              <span>Contato direto</span>
+              <a href="mailto:studio@lucasandrade.arq.br">studio@lucasandrade.arq.br</a>
+            </div>
+            <div class="la-contact__detail">
+              <span>Agenda</span>
+              <p>Novos projetos a partir de setembro</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="la-contact__panel" data-luxe-reveal>
+          <div>
+            <h3>Solicite uma conversa inicial.</h3>
+            <p>
+              Em 30 minutos, avaliamos escopo, momento do imóvel e o nível de acompanhamento ideal para transformar intenção em projeto.
+            </p>
+          </div>
+
+          <div class="la-contact__fields" aria-label="Informações solicitadas para iniciar o contato">
+            <div class="la-contact__field">
+              <strong>01</strong>
+              <span>Tipo de imóvel</span>
+            </div>
+            <div class="la-contact__field">
+              <strong>02</strong>
+              <span>Endereço ou região</span>
+            </div>
+            <div class="la-contact__field">
+              <strong>03</strong>
+              <span>Prazo desejado</span>
+            </div>
+            <div class="la-contact__field">
+              <strong>04</strong>
+              <span>Nível de investimento</span>
+            </div>
+          </div>
+
+          <div class="la-contact__actions">
+            <a class="la-section__cta la-section__cta--dark" href="mailto:studio@lucasandrade.arq.br?subject=Novo%20projeto%20Lucas%20Andrade">Agendar conversa</a>
+            <a class="la-section__cta la-section__cta--dark" href="#projetos">Rever portfólio</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>window.Swiper || document.write('<script src="assets/swiper-bundle.min.js"><\/script>');</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>window.gsap || document.write('<script src="assets/b216c8122377d9b9_gsap.min.js"><\/script>');</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script>window.ScrollTrigger || document.write('<script src="assets/f118ac1dd8d3c8d1_ScrollTrigger.min.js"><\/script>');</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@latest/dist/lenis.min.js"></script>
+  <script>window.Lenis || document.write('<script src="assets/6cda2b1ace4a3d67_lenis.min.js"><\/script>');</script>
+  <script>
+    (() => {
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+
+      const wrapper = document.querySelector("[data-la-hero-scroll]");
+      const hero = document.querySelector("[data-la-hero]");
+      const video = document.querySelector("[data-la-hero-video]");
+      const content = document.querySelector("[data-la-hero-content]");
+      const header = document.querySelector("[data-la-header]");
+      const menuButton = document.querySelector("[data-la-menu-button]");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!wrapper || !hero || !video || !content) return;
+
+      const resetInitialScroll = () => {
+        if (!window.location.hash) {
+          window.scrollTo(0, 0);
+        }
+      };
+
+      resetInitialScroll();
+      window.addEventListener("load", () => requestAnimationFrame(resetInitialScroll), { once: true });
+      window.addEventListener("pageshow", () => requestAnimationFrame(resetInitialScroll), { once: true });
+      window.addEventListener("load", () => {
+        setTimeout(resetInitialScroll, 80);
+        setTimeout(resetInitialScroll, 320);
+      }, { once: true });
+
+      const setHeaderState = () => {
+        header?.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+
+      menuButton?.addEventListener("click", () => {
+        const isOpen = header.classList.toggle("is-menu-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      header?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          header.classList.remove("is-menu-open");
+          menuButton?.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const setVideoSource = () => {
+        const nextSrc = window.matchMedia("(max-width: 768px)").matches
+          ? video.dataset.mobileSrc
+          : video.dataset.desktopSrc;
+
+        if (video.getAttribute("src") !== nextSrc) {
+          video.setAttribute("src", nextSrc);
+          video.load();
+        }
+      };
+
+      setVideoSource();
+      window.addEventListener("resize", setVideoSource);
+
+      if (reduceMotion) {
+        video.pause();
+        setHeaderState();
+        window.addEventListener("scroll", setHeaderState, { passive: true });
+        return;
+      }
+
+      let duration = 1;
+      let progress = 0;
+      let hasStarted = false;
+      let isPlaying = false;
+      let hasEnded = false;
+      let animationFrame = 0;
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      const updateHero = (nextProgress) => {
+        progress = clamp(nextProgress, 0, 1);
+
+        const blur = progress < 0.5 ? progress * 4 : (1 - progress) * 4;
+        const fade = progress < 0.72 ? 1 : clamp((1 - progress) / 0.28, 0, 1);
+
+        hero.style.setProperty("--la-hero-blur", `${clamp(blur, 0, 2).toFixed(2)}px`);
+        hero.style.setProperty("--la-content-opacity", fade.toFixed(3));
+        hero.style.setProperty("--la-content-shift", `${((1 - fade) * -10).toFixed(2)}px`);
+        setHeaderState();
+        window.__laHeroState = {
+          progress,
+          currentTime: video.currentTime,
+          duration,
+          hasStarted,
+          isPlaying,
+          hasEnded,
+          hasGsap: !!window.gsap,
+          hasScrollTrigger: !!window.ScrollTrigger,
+          hasLenis: !!window.Lenis
+        };
+      };
+
+      const tickVideoProgress = () => {
+        if (!isPlaying) return;
+
+        const realDuration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : duration;
+        updateHero(clamp(video.currentTime / realDuration, 0, 1));
+        animationFrame = requestAnimationFrame(tickVideoProgress);
+      };
+
+      const lockScroll = () => {
+        window.scrollTo(0, wrapper.offsetTop);
+        document.documentElement.classList.add("la-video-lock");
+      };
+
+      const unlockScroll = () => {
+        document.documentElement.classList.remove("la-video-lock");
+        document.body.style.removeProperty("top");
+        window.scrollTo(0, wrapper.offsetTop);
+      };
+
+      const startVideo = async (event) => {
+        if (event?.cancelable) {
+          event.preventDefault();
+        }
+
+        if (isPlaying) {
+          lockScroll();
+          return;
+        }
+
+        if (hasStarted || hasEnded) return;
+
+        hasStarted = true;
+        isPlaying = true;
+        lockScroll();
+        setHeaderState();
+
+        try {
+          video.pause();
+          video.currentTime = 0;
+        } catch (error) {
+          // Some browsers reject early seeks before enough metadata is buffered.
+        }
+
+        updateHero(0);
+
+        try {
+          await video.play();
+        } catch (error) {
+          isPlaying = false;
+          unlockScroll();
+          return;
+        }
+
+        cancelAnimationFrame(animationFrame);
+        animationFrame = requestAnimationFrame(tickVideoProgress);
+      };
+
+      const startVideoFromKey = (event) => {
+        const scrollKeys = ["ArrowDown", "PageDown", "Space", "End"];
+        if (scrollKeys.includes(event.code) || scrollKeys.includes(event.key)) {
+          startVideo(event);
+        }
+      };
+
+      const handlePageScroll = () => {
+        if (isPlaying && window.scrollY !== wrapper.offsetTop) {
+          window.scrollTo(0, wrapper.offsetTop);
+        }
+
+        setHeaderState();
+      };
+
+      video.addEventListener("loadedmetadata", () => {
+        duration = video.duration || 1;
+        video.pause();
+        try {
+          video.currentTime = 0.001;
+        } catch (error) {
+          // The first rendered frame is a progressive enhancement.
+        }
+        updateHero(0);
+
+        window.ScrollTrigger?.refresh();
+      });
+
+      video.addEventListener("loadeddata", () => {
+        hero.classList.add("is-video-ready");
+        try {
+          video.pause();
+        } catch (error) {}
+      });
+
+      video.addEventListener("canplay", () => {
+        hero.classList.add("is-video-ready");
+      });
+
+      video.addEventListener("ended", () => {
+        isPlaying = false;
+        hasEnded = true;
+        cancelAnimationFrame(animationFrame);
+        updateHero(1);
+        unlockScroll();
+      });
+
+      window.addEventListener("wheel", startVideo, { passive: false, capture: true });
+      window.addEventListener("touchmove", startVideo, { passive: false, capture: true });
+      window.addEventListener("keydown", startVideoFromKey, { capture: true });
+      window.addEventListener("scroll", handlePageScroll, { passive: true });
+      window.addEventListener("resize", () => updateHero(progress));
+      updateHero(0);
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (window.Lenis) {
+          const lenis = new Lenis({
+            lerp: 0.08,
+            smoothWheel: true,
+            wheelMultiplier: 0.9
+          });
+
+          lenis.on("scroll", () => {
+            ScrollTrigger.update();
+            setHeaderState();
+          });
+
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        ScrollTrigger.create({
+          trigger: wrapper,
+          start: "top top",
+          end: "bottom bottom",
+          onEnter: () => setHeaderState(),
+          onLeave: () => setHeaderState(),
+          onEnterBack: () => setHeaderState(),
+          onLeaveBack: () => setHeaderState(),
+          invalidateOnRefresh: true
+        });
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const section = document.querySelector("[data-projects-section]");
+      if (!section) return;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const slides = [...section.querySelectorAll("[data-project-slide]")];
+      const navButtons = [...section.querySelectorAll("[data-project-nav]")];
+      const fields = {
+        number: section.querySelector('[data-project-field="number"]'),
+        name: section.querySelector('[data-project-field="name"]'),
+        category: section.querySelector('[data-project-field="category"]'),
+        description: section.querySelector('[data-project-field="description"]'),
+        area: section.querySelector('[data-project-field="area"]')
+      };
+
+      const projects = [
+        {
+          number: "01",
+          name: "Apartamento Jardins",
+          category: "Residencial · Alto Padrão",
+          area: "280 m²",
+          description: "Equilíbrio entre o minimalismo japonês e o calor brasileiro."
+        },
+        {
+          number: "02",
+          name: "Casa Alto de Pinheiros",
+          category: "Residencial · Contemporâneo",
+          area: "520 m²",
+          description: "Concreto, aço e madeira em perfeita harmonia industrial."
+        },
+        {
+          number: "03",
+          name: "Suíte Master Itaim",
+          category: "Residencial · Minimalismo",
+          area: "65 m²",
+          description: "O silêncio como elemento de design."
+        },
+        {
+          number: "04",
+          name: "Escritório Faria Lima",
+          category: "Corporativo · Premium",
+          area: "1.200 m²",
+          description: "Produtividade e sofisticação no coração financeiro de São Paulo."
+        },
+        {
+          number: "05",
+          name: "Spa Morumbi",
+          category: "Residencial · Wellness",
+          area: "90 m²",
+          description: "Um santuário particular onde cada detalhe convida ao silêncio."
+        }
+      ];
+
+      const setActiveProject = (index, animate = true) => {
+        const project = projects[index];
+        if (!project) return;
+
+        navButtons.forEach((button, buttonIndex) => {
+          button.classList.toggle("is-active", buttonIndex === index);
+          button.setAttribute("aria-pressed", String(buttonIndex === index));
+        });
+
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("is-active", slideIndex === index);
+        });
+
+        const updateText = () => {
+          fields.number.textContent = project.number;
+          fields.name.textContent = project.name;
+          fields.category.textContent = project.category;
+          fields.description.textContent = project.description;
+          fields.area.textContent = project.area;
+        };
+
+        const fieldNodes = Object.values(fields).filter(Boolean);
+        if (!animate || reduceMotion || !window.gsap) {
+          updateText();
+          return;
+        }
+
+        gsap.to(fieldNodes, {
+          y: -14,
+          opacity: 0,
+          duration: 0.18,
+          ease: "power2.out",
+          stagger: 0.035,
+          onComplete: () => {
+            updateText();
+            gsap.fromTo(fieldNodes, {
+              y: 18,
+              opacity: 0
+            }, {
+              y: 0,
+              opacity: 1,
+              duration: 0.62,
+              ease: "power3.out",
+              stagger: 0.065
+            });
+          }
+        });
+      };
+
+      let swiper = null;
+      if (window.Swiper) {
+        swiper = new Swiper("[data-projects-swiper]", {
+          effect: "fade",
+          fadeEffect: { crossFade: true },
+          speed: reduceMotion ? 0 : 950,
+          loop: false,
+          grabCursor: true,
+          keyboard: { enabled: true },
+          slidesPerView: 1,
+          on: {
+            slideChange: (instance) => setActiveProject(instance.activeIndex)
+          }
+        });
+      }
+
+      navButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          if (swiper) {
+            swiper.slideTo(index);
+          } else {
+            setActiveProject(index);
+          }
+        });
+      });
+
+      setActiveProject(0, false);
+
+      if (!reduceMotion && window.gsap && window.ScrollTrigger) {
+        section.classList.add("has-projects-motion");
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to(section.querySelectorAll("[data-projects-reveal]"), {
+          clipPath: "inset(0% 0 0 0)",
+          y: 0,
+          duration: 1.15,
+          ease: "power4.out",
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: section,
+            start: "top 72%",
+            once: true
+          }
+        });
+
+        gsap.fromTo(".la-projects__visual", {
+          clipPath: "inset(0 0 100% 0)"
+        }, {
+          clipPath: "inset(0 0 0% 0)",
+          duration: 1.25,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: ".la-projects__stage",
+            start: "top 78%",
+            once: true
+          }
+        });
+
+        gsap.fromTo(".la-projects__panel", {
+          y: 32,
+          opacity: 0
+        }, {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".la-projects__stage",
+            start: "top 72%",
+            once: true
+          }
+        });
+      }
+    })();
+  </script>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = [...document.querySelectorAll("[data-luxe-reveal]")];
+
+      if (!revealItems.length || reduceMotion) {
+        revealItems.forEach((item) => {
+          item.style.opacity = "1";
+          item.style.transform = "none";
+          item.style.clipPath = "none";
+        });
+        return;
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        revealItems.forEach((item) => {
+          gsap.fromTo(item, {
+            y: 34,
+            opacity: 0,
+            clipPath: "inset(0 0 14% 0)"
+          }, {
+            y: 0,
+            opacity: 1,
+            clipPath: "inset(0 0 0% 0)",
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 84%",
+              once: true
+            }
+          });
+        });
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.animate([
+            { opacity: 0, transform: "translateY(28px)", clipPath: "inset(0 0 14% 0)" },
+            { opacity: 1, transform: "translateY(0)", clipPath: "inset(0 0 0% 0)" }
+          ], {
+            duration: 850,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            fill: "both"
+          });
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.16 });
+
+      revealItems.forEach((item) => {
+        item.style.opacity = "0";
+        observer.observe(item);
+      });
+    })();
+  </script>
+</body>
+</html>

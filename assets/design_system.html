@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html class="w-mod-js" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utopia Tokyo - Living Design System</title>
+  <meta name="description" content="A creative living design system for Utopia Tokyo: type, colors, components, icons, and motion.">
+  <link rel="stylesheet" href="f82c4998a08f1e9e_utopiatokyo2026.webflow.shared.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --ds-black: #14171f;
+      --ds-black-rgb: 20, 23, 31;
+      --ds-black-hsl: 226, 22%, 10%;
+      --ds-red: #ff1919;
+      --ds-red-rgb: 255, 25, 25;
+      --ds-red-hsl: 0, 100%, 55%;
+      --ds-cream: #ebe5ce;
+      --ds-cream-rgb: 235, 229, 206;
+      --ds-cream-hsl: 48, 42%, 86%;
+      --ds-ink: #090b10;
+      --ds-steel: #252525;
+      --ds-muted: #787878;
+      --ds-blue: #0073e6;
+      --ds-yellow: #f8d47a;
+      --ds-green: #72ff9b;
+      --ds-line: rgba(235, 229, 206, 0.18);
+      --ds-red-line: rgba(255, 25, 25, 0.34);
+      --ds-ease: cubic-bezier(0.625, 0.05, 0, 1);
+      --ds-soft: cubic-bezier(0.16, 1, 0.3, 1);
+      --ds-grid: 44px;
+      --ds-max: 1480px;
+      --ds-font-main: var(--_typography---fonts--primary-font, PPMori, Arial, sans-serif);
+      --ds-font-pixel: var(--_typography---fonts--secondary-font, Zpix, Arial, sans-serif);
+      --ds-font-display: var(--_typography---fonts--tertiary-font, Neopixel, Arial, sans-serif);
+      color-scheme: dark;
+    }
+
+    html {
+      background: var(--ds-black);
+      scroll-behavior: smooth;
+      --size-font: 14px;
+      --size-container: 1440px;
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 16% -4%, rgba(var(--ds-red-rgb), 0.18), transparent 28rem),
+        radial-gradient(circle at 82% 10%, rgba(248, 212, 122, 0.08), transparent 24rem),
+        linear-gradient(180deg, #08090d 0%, var(--ds-black) 42%, #0b0d12 100%);
+      color: var(--ds-cream);
+      font-family: var(--ds-font-main);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+    button, input, textarea { font: inherit; }
+
+    ::selection {
+      color: var(--ds-black);
+      background: var(--ds-red);
+    }
+
+    .ds-page {
+      position: relative;
+      z-index: 1;
+      background:
+        linear-gradient(rgba(var(--ds-cream-rgb), 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--ds-cream-rgb), 0.035) 1px, transparent 1px);
+      background-size: var(--ds-grid) var(--ds-grid);
+    }
+
+    .ds-page::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px),
+        radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(var(--ds-red-rgb), 0.11), transparent 18rem);
+      mix-blend-mode: screen;
+      opacity: 0.5;
+    }
+
+    .ds-header {
+      z-index: 80;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      border-bottom: 1px solid var(--ds-red-line);
+      background: rgba(var(--ds-black-rgb), 0.72);
+      backdrop-filter: blur(16px);
+    }
+
+    .ds-header__inner {
+      width: min(100%, var(--ds-max));
+      margin: 0 auto;
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: 0 24px;
+    }
+
+    .ds-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--ds-font-pixel);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ds-brand__mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--ds-red);
+      border: 1px solid var(--ds-red);
+      box-shadow: 0 0 24px rgba(var(--ds-red-rgb), 0.28);
+      animation: mark-pulse 2.8s ease-in-out infinite;
+    }
+
+    .ds-nav {
+      display: flex;
+      justify-content: center;
+      gap: clamp(10px, 1.8vw, 28px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ds-nav .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 64px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(var(--ds-cream-rgb), 0.6);
+      transition: color 0.35s var(--ds-ease), text-shadow 0.35s var(--ds-ease);
+    }
+
+    .ds-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--ds-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ds-ease);
+    }
+
+    .ds-nav .nav-link:hover,
+    .ds-nav .nav-link.is-active {
+      color: var(--ds-cream);
+      text-shadow: 0 0 16px rgba(var(--ds-red-rgb), 0.48);
+    }
+
+    .ds-nav .nav-link:hover::after,
+    .ds-nav .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .ds-status {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(var(--ds-cream-rgb), 0.56);
+      white-space: nowrap;
+    }
+
+    .ds-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--ds-red);
+      box-shadow: 0 0 18px var(--ds-red);
+      animation: status-blink 1.35s steps(2, end) infinite;
+    }
+
+    .ds-main { position: relative; overflow: hidden; }
+
+    .ds-hero {
+      position: relative;
+      min-height: 94svh;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--ds-black);
+      border-bottom: 1px solid var(--ds-red-line);
+    }
+
+    .ds-hero__video {
+      position: absolute;
+      inset: 0;
+      z-index: -5;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.3) brightness(0.24);
+      opacity: 0.78;
+    }
+
+    .ds-hero__wash {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      background:
+        linear-gradient(90deg, rgba(8,9,13,0.98) 0%, rgba(8,9,13,0.56) 40%, rgba(8,9,13,0.98) 100%),
+        radial-gradient(circle at 56% 48%, rgba(var(--ds-red-rgb), 0.28), transparent 24rem),
+        radial-gradient(circle at 78% 36%, rgba(var(--ds-cream-rgb), 0.12), transparent 18rem);
+    }
+
+    .ds-grid-field,
+    .ds-section-bg {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.9;
+      background:
+        linear-gradient(rgba(var(--ds-red-rgb), 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--ds-red-rgb), 0.08) 1px, transparent 1px);
+      background-size: 5.5rem 5.5rem;
+      mask-image: linear-gradient(180deg, transparent, black 18%, black 82%, transparent);
+      animation: grid-drift 18s linear infinite;
+    }
+
+    .ds-hero__scan {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent 0%, rgba(var(--ds-red-rgb), 0.18) 50%, transparent 100%);
+      height: 28%;
+      transform: translateY(-130%);
+      mix-blend-mode: screen;
+      animation: scanner 5.8s var(--ds-ease) infinite;
+    }
+
+    .ds-hero__ornament {
+      position: absolute;
+      inset: 92px 24px 24px;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+    }
+
+    .frame__corner {
+      position: absolute;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 0 solid var(--ds-red);
+      filter: drop-shadow(0 0 10px rgba(var(--ds-red-rgb), 0.55));
+    }
+
+    .corner-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+    .corner-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+    .corner-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+    .corner-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .frame__line {
+      position: absolute;
+      background: var(--ds-red);
+      box-shadow: 0 0 20px rgba(var(--ds-red-rgb), 0.45);
+      transform-origin: center;
+      transition: transform 0.55s var(--ds-ease);
+    }
+
+    .border-top, .border-btm { left: 0; right: 0; height: 1px; transform: scaleX(0); }
+    .border-left, .border-right { top: 0; bottom: 0; width: 1px; transform: scaleY(0); }
+    .border-top { top: 0; }
+    .border-btm { bottom: 0; }
+    .border-left { left: 0; }
+    .border-right { right: 0; }
+
+    .ds-hero__inner {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--ds-max));
+      min-height: 94svh;
+      margin: 0 auto;
+      padding: 112px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.78fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    .ds-hero__copy {
+      position: relative;
+      padding-bottom: 7vh;
+    }
+
+    .eyebrow,
+    .ds-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      line-height: 1.2;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ds-red);
+    }
+
+    .ds-eyebrow::before,
+    .ds-eyebrow::after {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .ds-hero__title {
+      margin: 0;
+      max-width: 11ch;
+      font-family: var(--ds-font-display);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 13.5vw, 17rem);
+      line-height: 0.78;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--ds-cream);
+      text-wrap: balance;
+      text-shadow: 0 0 38px rgba(var(--ds-red-rgb), 0.22);
+    }
+
+    .ds-hero__title .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(var(--ds-cream-rgb), 0.94);
+      text-shadow: none;
+    }
+
+    .ds-hero__title .red {
+      color: var(--ds-red);
+      text-shadow: 0 0 34px rgba(var(--ds-red-rgb), 0.6);
+    }
+
+    .ds-hero__dek {
+      max-width: 680px;
+      margin: 26px 0 0;
+      font-family: var(--ds-font-main);
+      font-weight: 400;
+      font-size: clamp(1.05rem, 1.8vw, 1.55rem);
+      line-height: 1.38;
+      color: rgba(var(--ds-cream-rgb), 0.76);
+    }
+
+    .ds-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button,
+    .ds-btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      min-width: 172px;
+      padding: 0 22px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: rgba(var(--ds-black-rgb), 0.7);
+      color: var(--ds-cream);
+      font-family: var(--ds-font-pixel);
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(var(--ds-red-rgb), 0.38), 0 0 0 rgba(var(--ds-red-rgb), 0);
+      transition: transform 0.35s var(--ds-ease), box-shadow 0.35s var(--ds-ease), color 0.35s var(--ds-ease);
+    }
+
+    .button::before,
+    .ds-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, transparent, rgba(var(--ds-red-rgb), 0.26), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      transition: transform 0.65s var(--ds-ease);
+    }
+
+    .button:hover,
+    .ds-btn:hover {
+      transform: translateY(-2px);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px var(--ds-red), 0 0 34px rgba(var(--ds-red-rgb), 0.28);
+    }
+
+    .button:hover::before,
+    .ds-btn:hover::before { transform: translateX(120%) skewX(-18deg); }
+    .button:hover .border-top,
+    .button:hover .border-btm,
+    .ds-btn:hover .border-top,
+    .ds-btn:hover .border-btm { transform: scaleX(1); }
+    .button:hover .border-left,
+    .button:hover .border-right,
+    .ds-btn:hover .border-left,
+    .ds-btn:hover .border-right { transform: scaleY(1); }
+
+    .ds-btn.is-cream {
+      background: var(--ds-cream);
+      color: var(--ds-black);
+      box-shadow: inset 0 0 0 1px rgba(var(--ds-cream-rgb), 0.7);
+    }
+
+    .ds-btn.is-ghost {
+      background: transparent;
+      color: rgba(var(--ds-cream-rgb), 0.74);
+      box-shadow: inset 0 0 0 1px rgba(var(--ds-cream-rgb), 0.22);
+    }
+
+    .button-content { position: relative; z-index: 2; }
+    .frame { position: absolute; inset: 0; pointer-events: none; }
+
+    .ds-hero__lab {
+      position: relative;
+      min-height: 680px;
+      align-self: stretch;
+      display: grid;
+      place-items: center;
+    }
+
+    .ds-orbit {
+      position: relative;
+      width: min(100%, 580px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.5));
+    }
+
+    .ds-orbit__ring {
+      position: absolute;
+      inset: var(--inset, 0);
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.16);
+      border-radius: 50%;
+      transform: rotate(var(--rot, 0deg));
+      animation: orbit-spin var(--speed, 20s) linear infinite;
+    }
+
+    .ds-orbit__ring::before,
+    .ds-orbit__ring::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ds-red);
+      box-shadow: 0 0 16px var(--ds-red);
+    }
+
+    .ds-orbit__ring::before { top: -4px; left: 50%; }
+    .ds-orbit__ring::after { bottom: 12%; right: 12%; background: var(--ds-cream); box-shadow: 0 0 16px var(--ds-cream); }
+
+    .ds-orbit__mask {
+      position: absolute;
+      width: clamp(96px, 18vw, 168px);
+      filter: grayscale(1) contrast(1.08) drop-shadow(0 0 22px rgba(var(--ds-red-rgb), 0.25));
+      mix-blend-mode: luminosity;
+      opacity: 0.92;
+      animation: mask-float 4.4s ease-in-out infinite;
+    }
+
+    .ds-orbit__mask:nth-of-type(4) { top: 4%; left: 16%; transform: rotate(-12deg); animation-delay: 0.2s; }
+    .ds-orbit__mask:nth-of-type(5) { top: 13%; right: 1%; transform: rotate(8deg); animation-delay: 0.8s; }
+    .ds-orbit__mask:nth-of-type(6) { bottom: 2%; right: 16%; transform: rotate(16deg); animation-delay: 1.3s; }
+    .ds-orbit__mask:nth-of-type(7) { bottom: 12%; left: 0; transform: rotate(-8deg); animation-delay: 1.8s; }
+
+    .ds-orbit__core {
+      position: relative;
+      width: clamp(210px, 31vw, 360px);
+      aspect-ratio: 0.76;
+      border: 1px solid var(--ds-red-line);
+      background:
+        linear-gradient(180deg, rgba(var(--ds-red-rgb), 0.1), rgba(var(--ds-black-rgb), 0.78)),
+        url("a8fb0352532f4943_69810f9f220beb18481f588e_grid-.svg");
+      background-size: cover;
+      display: grid;
+      place-items: end center;
+      padding: 22px;
+      overflow: hidden;
+      clip-path: polygon(0 8%, 8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%);
+      box-shadow: 0 0 44px rgba(var(--ds-red-rgb), 0.2), inset 0 0 70px rgba(var(--ds-red-rgb), 0.1);
+    }
+
+    .ds-orbit__core::before {
+      content: "TOKYO";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(var(--ds-red-rgb), 0.45);
+      font-family: var(--ds-font-display);
+      font-size: clamp(4rem, 11vw, 8rem);
+      line-height: 1;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      animation: slice-jitter 3.8s steps(3, end) infinite;
+    }
+
+    .ds-orbit__caption {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 12px;
+      border-top: 1px solid rgba(var(--ds-red-rgb), 0.38);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(var(--ds-cream-rgb), 0.72);
+    }
+
+    .ds-hero__rail {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 20px;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--ds-red-line);
+      background: rgba(var(--ds-black-rgb), 0.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .ds-rail-item {
+      min-height: 78px;
+      padding: 14px;
+      border-right: 1px solid var(--ds-red-line);
+      font-family: var(--ds-font-pixel);
+      text-transform: uppercase;
+    }
+
+    .ds-rail-item:last-child { border-right: 0; }
+    .ds-rail-item span { display: block; color: var(--ds-red); font-size: 10px; letter-spacing: 0.12em; }
+    .ds-rail-item strong { display: block; margin-top: 8px; color: var(--ds-cream); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; }
+
+    .ds-section {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      padding: clamp(80px, 10vw, 150px) 24px;
+      border-bottom: 1px solid rgba(var(--ds-red-rgb), 0.16);
+      overflow: hidden;
+    }
+
+    .ds-section::before {
+      content: attr(data-index);
+      position: absolute;
+      right: -0.03em;
+      top: 0.1em;
+      z-index: -1;
+      font-family: var(--ds-font-display);
+      font-size: clamp(8rem, 24vw, 28rem);
+      line-height: 0.75;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(var(--ds-red-rgb), 0.12);
+    }
+
+    .ds-section-bg {
+      opacity: 0.62;
+      background-size: 4rem 4rem;
+    }
+
+    .ds-section-bg::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(var(--ds-red-rgb), 0.12), transparent 16rem),
+        radial-gradient(circle at 86% 66%, rgba(var(--ds-cream-rgb), 0.075), transparent 18rem);
+      animation: plasma 12s ease-in-out infinite alternate;
+    }
+
+    .ds-container {
+      position: relative;
+      z-index: 2;
+      width: min(100%, var(--ds-max));
+      margin: 0 auto;
+    }
+
+    .ds-split {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.36fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 88px);
+      align-items: start;
+    }
+
+    .ds-sticky {
+      position: sticky;
+      top: 96px;
+    }
+
+    .ds-kicker {
+      margin: 0 0 16px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ds-red);
+    }
+
+    .ds-section-title {
+      margin: 0;
+      font-family: var(--ds-font-display);
+      font-weight: 400;
+      font-size: clamp(3.2rem, 7.6vw, 8.8rem);
+      line-height: 0.82;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--ds-cream);
+    }
+
+    .ds-section-title .outline {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(var(--ds-cream-rgb), 0.72);
+    }
+
+    .ds-section-subtitle {
+      max-width: 420px;
+      margin: 20px 0 0;
+      color: rgba(var(--ds-cream-rgb), 0.62);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .ds-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .ds-panel,
+    .ds-component-block,
+    .ds-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      background: linear-gradient(180deg, rgba(var(--ds-cream-rgb), 0.055), rgba(var(--ds-black-rgb), 0.56));
+      box-shadow: inset 0 0 0 1px rgba(var(--ds-red-rgb), 0.03);
+      transition: transform 0.45s var(--ds-ease), border-color 0.45s var(--ds-ease), box-shadow 0.45s var(--ds-ease);
+    }
+
+    .ds-panel::before,
+    .ds-component-block::before,
+    .ds-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent, rgba(var(--ds-red-rgb), 0.15), transparent),
+        repeating-linear-gradient(0deg, transparent 0 12px, rgba(var(--ds-cream-rgb), 0.025) 12px 13px);
+      transform: translateX(-110%);
+      transition: transform 0.8s var(--ds-ease);
+    }
+
+    .ds-panel:hover,
+    .ds-component-block:hover,
+    .ds-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(var(--ds-red-rgb), 0.42);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28), 0 0 34px rgba(var(--ds-red-rgb), 0.08);
+    }
+
+    .ds-panel:hover::before,
+    .ds-component-block:hover::before,
+    .ds-card:hover::before { transform: translateX(110%); }
+
+    .ds-panel { padding: clamp(18px, 2vw, 28px); }
+    .ds-component-block { padding: 0; }
+
+    .ds-block-head {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      font-family: var(--ds-font-pixel);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: 10px;
+      color: rgba(var(--ds-cream-rgb), 0.72);
+    }
+
+    .ds-block-head strong {
+      color: var(--ds-red);
+      font-weight: 400;
+    }
+
+    .ds-block-body {
+      padding: clamp(18px, 2.2vw, 28px);
+    }
+
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ds-table th,
+    .ds-table td {
+      padding: 18px 14px;
+      border-bottom: 1px solid rgba(var(--ds-cream-rgb), 0.09);
+      vertical-align: top;
+    }
+
+    .ds-table tr:last-child th,
+    .ds-table tr:last-child td { border-bottom: 0; }
+
+    .ds-table th {
+      width: 150px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ds-red);
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .ds-table td {
+      color: rgba(var(--ds-cream-rgb), 0.72);
+      line-height: 1.55;
+    }
+
+    .ds-spec {
+      display: inline-grid;
+      gap: 4px;
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(var(--ds-cream-rgb), 0.56);
+    }
+
+    .ds-type-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.58fr) minmax(260px, 1fr) minmax(210px, 0.7fr);
+      align-items: center;
+      gap: 20px;
+      padding: 22px;
+      border-bottom: 1px solid rgba(var(--ds-cream-rgb), 0.1);
+    }
+
+    .ds-type-row:last-child { border-bottom: 0; }
+    .ds-type-role { font-family: var(--ds-font-pixel); color: var(--ds-red); text-transform: uppercase; font-size: 10px; letter-spacing: 0.11em; }
+    .ds-type-preview { margin: 0; color: var(--ds-cream); overflow-wrap: anywhere; }
+    .ds-type-preview.h1 { font-family: var(--ds-font-display); font-size: clamp(4rem, 10vw, 8.8rem); line-height: 0.8; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+    .ds-type-preview.h2 { font-family: var(--ds-font-display); font-size: clamp(3.2rem, 8vw, 7rem); line-height: 0.86; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+    .ds-type-preview.h3 { font-family: var(--ds-font-main); font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1; font-weight: 600; letter-spacing: 0; }
+    .ds-type-preview.h4 { font-family: var(--ds-font-main); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.05; font-weight: 600; letter-spacing: 0; }
+    .ds-type-preview.h5 { font-family: var(--ds-font-main); font-size: clamp(1.45rem, 2.4vw, 2.25rem); line-height: 1.05; font-weight: 600; letter-spacing: 0; }
+    .ds-type-preview.h6 { font-family: var(--ds-font-pixel); font-size: 1.1rem; line-height: 1.2; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+    .ds-type-preview.body-lg { font-family: var(--ds-font-main); font-size: 1.5rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+    .ds-type-preview.body { font-family: var(--ds-font-main); font-size: 1rem; line-height: 1.4; font-weight: 400; letter-spacing: 0; }
+    .ds-type-preview.body-sm { font-family: var(--ds-font-main); font-size: 0.875rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+    .ds-type-preview.caption { font-family: var(--ds-font-pixel); font-size: 0.72rem; line-height: 1.35; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+    .ds-type-preview.mono { font-family: Consolas, Monaco, "Courier New", monospace; font-size: 0.82rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; color: var(--ds-green); }
+
+    .ds-color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .ds-color-card {
+      min-height: 280px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      background: rgba(var(--ds-black-rgb), 0.66);
+      overflow: hidden;
+    }
+
+    .ds-swatch {
+      position: relative;
+      min-height: 126px;
+      background: var(--swatch);
+      overflow: hidden;
+    }
+
+    .ds-swatch::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, transparent 0 48%, rgba(255,255,255,0.18) 49% 51%, transparent 52%),
+        linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+      mix-blend-mode: overlay;
+    }
+
+    .ds-opacity-strip {
+      position: absolute;
+      inset: auto 0 0;
+      height: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .ds-opacity-strip span:nth-child(1) { background: color-mix(in srgb, var(--swatch), transparent 85%); }
+    .ds-opacity-strip span:nth-child(2) { background: color-mix(in srgb, var(--swatch), transparent 70%); }
+    .ds-opacity-strip span:nth-child(3) { background: color-mix(in srgb, var(--swatch), transparent 45%); }
+    .ds-opacity-strip span:nth-child(4) { background: color-mix(in srgb, var(--swatch), transparent 15%); }
+
+    .ds-color-info {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .ds-color-name {
+      margin: 0;
+      font-family: var(--ds-font-pixel);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ds-cream);
+    }
+
+    .ds-color-meta {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      color: rgba(var(--ds-cream-rgb), 0.62);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .ds-gradient-band {
+      min-height: 120px;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      background: linear-gradient(115deg, #14171f 0%, #ff1919 32%, #ebe5ce 58%, #0073e6 76%, #14171f 100%);
+      background-size: 220% 220%;
+      animation: gradient-shift 7s ease-in-out infinite;
+    }
+
+    .ds-component-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ds-demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      min-height: 76px;
+    }
+
+    .ds-input {
+      width: min(100%, 380px);
+      min-height: 52px;
+      padding: 0 16px;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.18);
+      border-radius: 0;
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--ds-cream);
+      font-family: var(--ds-font-pixel);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.3s var(--ds-ease), box-shadow 0.3s var(--ds-ease), background 0.3s var(--ds-ease);
+    }
+
+    .ds-input::placeholder { color: rgba(var(--ds-cream-rgb), 0.4); }
+    .ds-input:hover { border-color: rgba(var(--ds-red-rgb), 0.45); }
+    .ds-input:focus {
+      border-color: var(--ds-red);
+      background: rgba(var(--ds-red-rgb), 0.07);
+      box-shadow: 0 0 0 1px rgba(var(--ds-red-rgb), 0.1), 0 0 28px rgba(var(--ds-red-rgb), 0.18);
+    }
+
+    .ds-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ds-card {
+      min-height: 280px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .ds-card__media {
+      min-height: 190px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .ds-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.75) contrast(1.12) brightness(0.72);
+      transition: filter 0.5s var(--ds-ease), transform 0.5s var(--ds-ease);
+    }
+
+    .ds-card:hover .ds-card__media img {
+      filter: grayscale(0.1) contrast(1.05) brightness(0.9);
+      transform: scale(1.055);
+    }
+
+    .ds-card__content {
+      padding: 16px;
+      border-top: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+    }
+
+    .ds-card__content h4 {
+      margin: 0 0 8px;
+      font-family: var(--ds-font-pixel);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ds-red);
+    }
+
+    .ds-card__content p {
+      margin: 0;
+      color: rgba(var(--ds-cream-rgb), 0.66);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ds-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 0 11px;
+      border: 1px solid rgba(var(--ds-red-rgb), 0.45);
+      background: rgba(var(--ds-red-rgb), 0.08);
+      color: var(--ds-red);
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    .ds-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .ds-tooltip {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .ds-tooltip__bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 12px);
+      width: 220px;
+      padding: 12px;
+      border: 1px solid rgba(var(--ds-red-rgb), 0.52);
+      background: rgba(var(--ds-black-rgb), 0.94);
+      color: var(--ds-cream);
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: translate(-50%, 8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ds-ease), transform 0.28s var(--ds-ease);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      box-shadow: 0 0 30px rgba(var(--ds-red-rgb), 0.18);
+    }
+
+    .ds-tooltip:hover .ds-tooltip__bubble {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .ds-modal-demo {
+      position: relative;
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(var(--ds-red-rgb), 0.16), transparent 16rem),
+        rgba(0,0,0,0.18);
+    }
+
+    .ds-modal {
+      width: min(88%, 380px);
+      border: 1px solid rgba(var(--ds-red-rgb), 0.45);
+      background: rgba(var(--ds-black-rgb), 0.9);
+      transform: translateY(18px) scale(0.96);
+      opacity: 0.65;
+      transition: transform 0.45s var(--ds-soft), opacity 0.45s var(--ds-soft), box-shadow 0.45s var(--ds-soft);
+    }
+
+    .ds-modal.is-open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      box-shadow: 0 0 48px rgba(var(--ds-red-rgb), 0.22);
+    }
+
+    .ds-modal__media {
+      height: 150px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .ds-modal__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.4) contrast(1.08);
+    }
+
+    .ds-modal__body { padding: 18px; }
+    .ds-modal__body h4 { margin: 0 0 8px; font-family: var(--ds-font-display); font-weight: 400; font-size: 2.4rem; line-height: 0.9; text-transform: uppercase; }
+    .ds-modal__body p { margin: 0; color: rgba(var(--ds-cream-rgb), 0.66); }
+
+    .ds-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .ds-icon-card {
+      min-height: 136px;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      background: rgba(var(--ds-black-rgb), 0.62);
+      display: grid;
+      place-items: center;
+      gap: 10px;
+      padding: 18px;
+      transition: border-color 0.35s var(--ds-ease), transform 0.35s var(--ds-ease);
+    }
+
+    .ds-icon-card:hover {
+      border-color: rgba(var(--ds-red-rgb), 0.5);
+      transform: translateY(-3px);
+    }
+
+    .ds-icon {
+      width: 46px;
+      height: 46px;
+      position: relative;
+      color: var(--ds-red);
+      filter: drop-shadow(0 0 10px rgba(var(--ds-red-rgb), 0.42));
+    }
+
+    .ds-icon::before,
+    .ds-icon::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px solid currentColor;
+      transition: transform 0.35s var(--ds-ease);
+    }
+
+    .ds-icon-card:hover .ds-icon::before { transform: rotate(45deg); }
+    .ds-icon-card:hover .ds-icon::after { transform: rotate(-45deg) scale(0.62); }
+    .ds-icon.is-eye::before { border-radius: 50% 4px; transform: rotate(45deg); }
+    .ds-icon.is-eye::after { inset: 18px; border-radius: 50%; background: currentColor; }
+    .ds-icon.is-grid::before { box-shadow: 14px 0 0 -1px currentColor, 0 14px 0 -1px currentColor, 14px 14px 0 -1px currentColor; }
+    .ds-icon.is-grid::after { display: none; }
+    .ds-icon.is-bolt::before { border: 0; background: currentColor; clip-path: polygon(48% 0, 78% 0, 58% 38%, 88% 38%, 32% 100%, 44% 54%, 18% 54%); }
+    .ds-icon.is-bolt::after { display: none; }
+    .ds-icon.is-cross::before { border-width: 0 2px 0 2px; transform: rotate(45deg); }
+    .ds-icon.is-cross::after { border-width: 2px 0 2px 0; transform: rotate(45deg); }
+
+    .ds-icon-label {
+      font-family: var(--ds-font-pixel);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(var(--ds-cream-rgb), 0.68);
+    }
+
+    .ds-motion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .ds-motion-card {
+      min-height: 220px;
+      padding: 18px;
+      border: 1px solid rgba(var(--ds-cream-rgb), 0.12);
+      background: rgba(var(--ds-black-rgb), 0.62);
+      display: grid;
+      align-content: space-between;
+      overflow: hidden;
+    }
+
+    .ds-motion-stage {
+      min-height: 116px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(var(--ds-red-rgb), 0.24);
+      background:
+        linear-gradient(rgba(var(--ds-red-rgb), 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--ds-red-rgb), 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .motion-dot {
+      width: 34px;
+      height: 34px;
+      background: var(--ds-red);
+      box-shadow: 0 0 28px rgba(var(--ds-red-rgb), 0.72);
+    }
+
+    .motion-dot.is-float { animation: mask-float 2.4s ease-in-out infinite; }
+    .motion-dot.is-scan { width: 88%; height: 2px; animation: scanner-small 1.8s var(--ds-ease) infinite; }
+    .motion-dot.is-scramble { width: auto; height: auto; background: transparent; box-shadow: none; font-family: var(--ds-font-pixel); color: var(--ds-red); animation: slice-jitter 1.7s steps(2,end) infinite; }
+    .motion-dot.is-border { background: transparent; box-shadow: inset 0 0 0 1px var(--ds-red); animation: border-breathe 2s ease-in-out infinite; }
+
+    .ds-motion-card h4 {
+      margin: 14px 0 6px;
+      font-family: var(--ds-font-pixel);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ds-red);
+    }
+
+    .ds-motion-card p {
+      margin: 0;
+      color: rgba(var(--ds-cream-rgb), 0.62);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .ds-footer {
+      position: relative;
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      padding: 96px 24px;
+      overflow: hidden;
+      border-top: 1px solid rgba(var(--ds-red-rgb), 0.18);
+      background: #08090d;
+    }
+
+    .ds-footer__title {
+      margin: 0;
+      font-family: var(--ds-font-display);
+      font-size: clamp(4rem, 16vw, 17rem);
+      line-height: 0.8;
+      text-transform: uppercase;
+      text-align: center;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(var(--ds-cream-rgb), 0.7);
+    }
+
+    .ds-footer__masks {
+      position: absolute;
+      inset: auto 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 1vw;
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
+
+    .ds-footer__masks img {
+      width: clamp(54px, 8vw, 110px);
+      transform: translateY(22%);
+      animation: mask-float 4s ease-in-out infinite;
+    }
+
+    .ds-footer__masks img:nth-child(2n) { animation-delay: 0.8s; }
+
+    .ds-reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s var(--ds-soft), transform 0.85s var(--ds-soft);
+    }
+
+    .ds-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ds-glitch {
+      position: relative;
+      display: inline-block;
+    }
+
+    .ds-glitch::before,
+    .ds-glitch::after {
+      content: attr(data-text);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    .ds-glitch::before { color: var(--ds-red); transform: translateX(-2px); }
+    .ds-glitch::after { color: var(--ds-blue); transform: translateX(2px); }
+    .ds-glitch:hover::before,
+    .ds-glitch:hover::after { animation: glitch-slice 0.7s steps(2, end); }
+
+    @keyframes mark-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.86); opacity: 0.72; }
+    }
+
+    @keyframes status-blink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.22; }
+    }
+
+    @keyframes grid-drift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 5.5rem 5.5rem, 5.5rem 5.5rem; }
+    }
+
+    @keyframes scanner {
+      0% { transform: translateY(-130%); opacity: 0; }
+      16% { opacity: 0.68; }
+      56% { opacity: 0.22; }
+      100% { transform: translateY(480%); opacity: 0; }
+    }
+
+    @keyframes scanner-small {
+      0% { transform: translateY(-48px); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(48px); opacity: 0; }
+    }
+
+    @keyframes orbit-spin {
+      to { transform: rotate(calc(var(--rot, 0deg) + 360deg)); }
+    }
+
+    @keyframes mask-float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -16px; }
+    }
+
+    @keyframes slice-jitter {
+      0%, 100% { transform: translate(0, 0); filter: none; }
+      20% { transform: translate(2px, -1px); filter: hue-rotate(12deg); }
+      40% { transform: translate(-2px, 1px); }
+      60% { transform: translate(1px, 0); }
+    }
+
+    @keyframes plasma {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(0deg); }
+      100% { transform: translate3d(3%, 2%, 0) rotate(2deg); }
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes glitch-slice {
+      0%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+      20% { opacity: 0.9; clip-path: inset(12% 0 66% 0); }
+      42% { opacity: 0.65; clip-path: inset(52% 0 24% 0); }
+      68% { opacity: 0.86; clip-path: inset(28% 0 46% 0); }
+    }
+
+    @keyframes border-breathe {
+      0%, 100% { box-shadow: inset 0 0 0 1px var(--ds-red), 0 0 0 rgba(var(--ds-red-rgb), 0); }
+      50% { box-shadow: inset 0 0 0 1px var(--ds-red), 0 0 28px rgba(var(--ds-red-rgb), 0.52); }
+    }
+
+    @media (max-width: 1100px) {
+      .ds-header__inner { grid-template-columns: auto 1fr; }
+      .ds-status { display: none; }
+      .ds-nav { justify-content: flex-end; overflow-x: auto; }
+      .ds-hero__inner { grid-template-columns: 1fr; align-items: center; }
+      .ds-hero__copy { padding-bottom: 0; }
+      .ds-hero__lab { min-height: 520px; }
+      .ds-split { grid-template-columns: 1fr; }
+      .ds-sticky { position: relative; top: auto; }
+      .ds-component-grid, .ds-card-grid { grid-template-columns: 1fr; }
+      .ds-type-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .ds-header { position: sticky; }
+      .ds-header__inner {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 12px 14px 0;
+        gap: 8px;
+      }
+      .ds-nav {
+        justify-content: flex-start;
+        gap: 16px;
+        padding-bottom: 10px;
+      }
+      .ds-nav .nav-link { min-height: 32px; }
+      .ds-brand { justify-content: space-between; }
+      .ds-hero__inner { padding: 44px 14px 164px; }
+      .ds-hero__ornament { inset: 14px; }
+      .ds-hero__lab { min-height: 390px; }
+      .ds-orbit__mask { width: 72px; }
+      .ds-hero__rail {
+        left: 14px;
+        right: 14px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ds-rail-item { min-height: 62px; border-bottom: 1px solid var(--ds-red-line); }
+      .ds-rail-item:nth-child(2n) { border-right: 0; }
+      .ds-section { padding: 70px 14px; }
+      .ds-table, .ds-table tbody, .ds-table tr, .ds-table th, .ds-table td { display: block; width: 100%; }
+      .ds-table th { padding-bottom: 4px; }
+      .ds-table td { padding-top: 4px; }
+      .ds-demo-row { align-items: stretch; }
+      .button, .ds-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-page">
+    <header class="ds-header">
+      <div class="ds-header__inner">
+        <a class="ds-brand" href="#hero" aria-label="Utopia Tokyo Design System">
+          <span class="ds-brand__mark">UT</span>
+          <span>Utopia Tokyo / System</span>
+        </a>
+        <nav aria-label="Design system sections">
+          <ul class="ds-nav">
+            <li><a class="nav-link" href="#hero">Hero</a></li>
+            <li><a class="nav-link" href="#typography">Type</a></li>
+            <li><a class="nav-link" href="#colors">Colors</a></li>
+            <li><a class="nav-link" href="#components">UI</a></li>
+            <li><a class="nav-link" href="#icons">Icons</a></li>
+            <li><a class="nav-link" href="#motion">Motion</a></li>
+          </ul>
+        </nav>
+        <div class="ds-status">live tokens</div>
+      </div>
+    </header>
+
+    <main class="ds-main">
+      <section class="section cc-hero ds-hero" id="hero">
+        <video class="ds-hero__video" autoplay muted loop playsinline poster="256ad850aed9b4f1_69810f9f220beb18481f58a7_Webcl.png">
+          <source src="e35d005992751950_preloader.webm" type="video/webm">
+          <source src="f50332d9b6334a48_preloader.mp4" type="video/mp4">
+        </video>
+        <div class="ds-hero__wash"></div>
+        <div class="ds-grid-field"></div>
+        <div class="ds-hero__scan"></div>
+        <div class="ds-hero__ornament frame">
+          <div class="frame__corner corner-tl"></div>
+          <div class="frame__corner corner-tr"></div>
+          <div class="frame__corner corner-bl"></div>
+          <div class="frame__corner corner-br"></div>
+        </div>
+
+        <div class="ds-hero__inner">
+          <div class="ds-hero__copy">
+            <p class="ds-eyebrow ds-reveal">Design system / TOKKYU inspired / 2026</p>
+            <h1 class="ds-hero__title ds-reveal">
+              <span class="ds-glitch" data-text="UTOPIA">UTOPIA</span>
+              <span class="outline">TOK</span><span class="red">Y</span><span class="outline">O</span>
+            </h1>
+            <p class="ds-hero__dek ds-reveal">A living interface ritual built from pixel type, cinematic masks, red surveillance lines, sliced borders, tactile buttons, and backgrounds that never fully sit still.</p>
+            <div class="ds-hero__actions ds-reveal">
+              <a class="button" href="#typography" data-animate="button" data-theme="dark">
+                <span class="button-content">&gt;_Explore System</span>
+                <span class="frame">
+                  <span class="frame__line border-top"></span>
+                  <span class="frame__line border-btm"></span>
+                  <span class="frame__line border-left"></span>
+                  <span class="frame__line border-right"></span>
+                </span>
+              </a>
+              <a class="ds-btn is-ghost" href="#components">
+                <span class="button-content">Component Lab</span>
+                <span class="frame">
+                  <span class="frame__line border-top"></span>
+                  <span class="frame__line border-btm"></span>
+                  <span class="frame__line border-left"></span>
+                  <span class="frame__line border-right"></span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ds-hero__lab ds-reveal">
+            <div class="ds-orbit" aria-label="Animated mask system preview">
+              <div class="ds-orbit__ring" style="--speed: 30s; --rot: 14deg;"></div>
+              <div class="ds-orbit__ring" style="--inset: 12%; --speed: 22s; --rot: -18deg;"></div>
+              <div class="ds-orbit__ring" style="--inset: 25%; --speed: 16s; --rot: 52deg;"></div>
+              <img class="ds-orbit__mask" src="5b74d9936573835c_69810f9f220beb18481f5954_tradi.avif" alt="">
+              <img class="ds-orbit__mask" src="3151e548e7dcdc6d_69810f9f220beb18481f5950_hanny.avif" alt="">
+              <img class="ds-orbit__mask" src="32d3e4a0dab7eb43_69810f9f220beb18481f5952_oni-l.avif" alt="">
+              <img class="ds-orbit__mask" src="9bcad44235461880_69810f9f220beb18481f594e_tengu.avif" alt="">
+              <div class="ds-orbit__core">
+                <div class="ds-orbit__caption">
+                  <span>mask id: 07</span>
+                  <span>signal: red</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-hero__rail ds-reveal">
+          <div class="ds-rail-item"><span>Fonts</span><strong>PPMori / Zpix / Neopixel</strong></div>
+          <div class="ds-rail-item"><span>Core colors</span><strong>HEX 14171f / ff1919 / ebe5ce</strong></div>
+          <div class="ds-rail-item"><span>Motion</span><strong>reveal / scan / float / scramble</strong></div>
+          <div class="ds-rail-item"><span>Shape rule</span><strong>square frame, sliced signal corners</strong></div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="typography" data-index="01">
+        <div class="ds-section-bg"></div>
+        <div class="ds-container ds-split">
+          <aside class="ds-sticky ds-reveal">
+            <p class="ds-kicker">Type protocol</p>
+            <h2 class="ds-section-title">Letter<span class="outline">ing</span></h2>
+            <p class="ds-section-subtitle">TOKKYU energy comes from mixing display lettering with low-res operational labels. Big type behaves like architecture; pixel type behaves like instrumentation.</p>
+          </aside>
+
+          <div class="ds-stack">
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Font families</span><strong>loading strategy</strong></header>
+              <div class="ds-block-body">
+                <table class="ds-table">
+                  <tbody>
+                    <tr>
+                      <th>Primary</th>
+                      <td>PPMori, Arial, sans-serif. Local TTF/OTF via shared Webflow CSS, weight 300 from CDN fallback, weights 400 and 600 local, font-display swap.</td>
+                    </tr>
+                    <tr>
+                      <th>Secondary</th>
+                      <td>Zpix, Arial, sans-serif. Local WOFF2, weight 400, font-display swap. Used for labels, nav, captions, technical UI, and system data.</td>
+                    </tr>
+                    <tr>
+                      <th>Tertiary</th>
+                      <td>Neopixel, Arial, sans-serif. Local OTF, weight 400, font-display swap. Used for massive display lettering, section titles, and poster moments.</td>
+                    </tr>
+                    <tr>
+                      <th>Monospace</th>
+                      <td>Consolas, Monaco, Courier New, monospace. System fallback only for code snippets, hashes, timing curves, and implementation notes.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Full type scale</span><strong>h1 to helper</strong></header>
+              <div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">H1 / hero</div>
+                  <p class="ds-type-preview h1">Utopia</p>
+                  <div class="ds-spec">family Neopixel<br>weight 400<br>size clamp 4.2rem to 17rem<br>line-height .78<br>letter-spacing 0<br>transform uppercase</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">H2 / section</div>
+                  <p class="ds-type-preview h2">Systems</p>
+                  <div class="ds-spec">family Neopixel<br>weight 400<br>size clamp 3.2rem to 8.8rem<br>line-height .82<br>letter-spacing 0<br>transform uppercase</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">H3 / feature</div>
+                  <p class="ds-type-preview h3">Masked Future</p>
+                  <div class="ds-spec">family PPMori<br>weight 600<br>size clamp 2.4rem to 4.5rem<br>line-height 1<br>letter-spacing 0<br>transform none</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">H4 / card title</div>
+                  <p class="ds-type-preview h4">Signal Layer</p>
+                  <div class="ds-spec">family PPMori<br>weight 600<br>size clamp 2rem to 3rem<br>line-height 1.05<br>letter-spacing 0<br>transform none</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">H5 / group title</div>
+                  <p class="ds-type-preview h5">Interface Kit</p>
+                  <div class="ds-spec">family PPMori<br>weight 600<br>size clamp 1.45rem to 2.25rem<br>line-height 1.05<br>letter-spacing 0<br>transform none</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">H6 / micro title</div>
+                  <p class="ds-type-preview h6">Control Surface</p>
+                  <div class="ds-spec">family Zpix<br>weight 400<br>size 1.1rem<br>line-height 1.2<br>letter-spacing .1em<br>transform uppercase</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">body-lg</div>
+                  <p class="ds-type-preview body-lg">Large editorial body for dramatic introductions and high-emphasis explanatory copy.</p>
+                  <div class="ds-spec">family PPMori<br>weight 400<br>size 1.5rem<br>line-height 1.5<br>letter-spacing 0<br>transform none</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">body</div>
+                  <p class="ds-type-preview body">Default copy remains clean, readable, and slightly restrained against a high-contrast interface field.</p>
+                  <div class="ds-spec">family PPMori<br>weight 400<br>size 1rem<br>line-height 1.4<br>letter-spacing 0<br>transform none</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">body-sm</div>
+                  <p class="ds-type-preview body-sm">Small copy supports component descriptions, usage rules, and helper text.</p>
+                  <div class="ds-spec">family PPMori<br>weight 400<br>size .875rem<br>line-height 1.5<br>letter-spacing 0<br>transform none</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">caption / label</div>
+                  <p class="ds-type-preview caption">System label / active scan / helper text</p>
+                  <div class="ds-spec">family Zpix<br>weight 400<br>size .72rem<br>line-height 1.35<br>letter-spacing .1em<br>transform uppercase</div>
+                </div>
+                <div class="ds-type-row">
+                  <div class="ds-type-role">code / hash</div>
+                  <p class="ds-type-preview mono">const signal = "#ff1919";</p>
+                  <div class="ds-spec">family monospace<br>weight 400<br>size .82rem<br>line-height 1.5<br>letter-spacing 0<br>transform none</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="colors" data-index="02">
+        <div class="ds-section-bg"></div>
+        <div class="ds-container ds-split">
+          <aside class="ds-sticky ds-reveal">
+            <p class="ds-kicker">Color system</p>
+            <h2 class="ds-section-title">Red <span class="outline">Grid</span></h2>
+            <p class="ds-section-subtitle">The palette is intentionally narrow, but not flat: black hosts the world, red carries danger and interaction, cream carries legibility, and secondary colors are rare signal events.</p>
+          </aside>
+
+          <div class="ds-stack">
+            <div class="ds-color-grid">
+              <article class="ds-color-card ds-reveal" style="--swatch:#14171f">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Brand Black</h3>
+                  <p class="ds-color-meta">HEX #14171f<br>RGB 20 23 31<br>HSL 226 22% 10%<br>Role primary / neutral / background<br>Use page background, panels, modal base, active dark buttons. Contrast intent AAA with cream.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#ff1919">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Signal Red</h3>
+                  <p class="ds-color-meta">HEX #ff1919<br>RGB 255 25 25<br>HSL 0 100% 55%<br>Role primary / accent / feedback / decorative<br>Use borders, CTAs, hover, active state, scanning effects, warnings. AA on black at large text.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#ebe5ce">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Brand Cream</h3>
+                  <p class="ds-color-meta">HEX #ebe5ce<br>RGB 235 229 206<br>HSL 48 42% 86%<br>Role primary text / neutral / light surface<br>Use body text, inverse buttons, thin dividers, high-contrast outlines. AAA on black.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#252525">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Steel Neutral</h3>
+                  <p class="ds-color-meta">HEX #252525<br>RGB 37 37 37<br>HSL 0 0% 15%<br>Role secondary / neutral / disabled<br>Use muted fills, inactive panels, disabled backgrounds, nested component fields.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#787878">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Muted Gray</h3>
+                  <p class="ds-color-meta">HEX #787878<br>RGB 120 120 120<br>HSL 0 0% 47%<br>Role neutral / helper / disabled text<br>Use captions, helper copy, low priority nav, placeholders. Avoid body text on black.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#0073e6">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Electric Blue</h3>
+                  <p class="ds-color-meta">HEX #0073e6<br>RGB 0 115 230<br>HSL 210 100% 45%<br>Role secondary / technical feedback<br>Use rare glitch offsets, focus alternatives, system diagnostics, never primary CTA.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#f8d47a">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Warning Gold</h3>
+                  <p class="ds-color-meta">HEX #f8d47a<br>RGB 248 212 122<br>HSL 43 90% 73%<br>Role feedback / accent<br>Use caution notes, limited callouts, decorative sparks, and contrast against black.</p>
+                </div>
+              </article>
+              <article class="ds-color-card ds-reveal" style="--swatch:#72ff9b">
+                <div class="ds-swatch"><div class="ds-opacity-strip"><span></span><span></span><span></span><span></span></div></div>
+                <div class="ds-color-info">
+                  <h3 class="ds-color-name">Valid Green</h3>
+                  <p class="ds-color-meta">HEX #72ff9b<br>RGB 114 255 155<br>HSL 137 100% 72%<br>Role success / code accent<br>Use success feedback, monospace values, verification pings, never decorative background.</p>
+                </div>
+              </article>
+            </div>
+
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Rules</span><strong>contextual usage</strong></header>
+              <div class="ds-block-body">
+                <div class="ds-gradient-band" aria-label="Gradient participation sample"></div>
+                <table class="ds-table">
+                  <tbody>
+                    <tr><th>Text</th><td>Cream for primary copy, red for short labels or active state, muted gray for helper copy, green for validation code. Avoid long red paragraphs.</td></tr>
+                    <tr><th>Background</th><td>Black is the page base. Panels use black plus cream opacity 5-8%. Cream backgrounds appear only for inverse CTAs or rare inserts.</td></tr>
+                    <tr><th>Border</th><td>Default borders use cream at 12-18%. Interactive borders use red at 34-52%. Decorative grid lines use red at 6-10%.</td></tr>
+                    <tr><th>Hover</th><td>Red glow, scanning shine, border reveal, subtle lift. No rounded pill language; keep controls sharp and framed.</td></tr>
+                    <tr><th>Active</th><td>Active states receive red text, full red border, or a left-edge signal strip. Use glow sparingly to avoid noise.</td></tr>
+                    <tr><th>Disabled</th><td>Steel neutral fill, muted gray text, 45% opacity, no glow, cursor not-allowed.</td></tr>
+                    <tr><th>Opacity</th><td>Faint 5%, subtle 10%, muted 20%, strong 30%. These map to grid, hover fills, panel borders, and background glows.</td></tr>
+                    <tr><th>Gradient</th><td>Use black to red to cream for hero and section accents. Blue/gold can participate only as tiny glitch or feedback notes.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="components" data-index="03">
+        <div class="ds-section-bg"></div>
+        <div class="ds-container ds-split">
+          <aside class="ds-sticky ds-reveal">
+            <p class="ds-kicker">UI components</p>
+            <h2 class="ds-section-title">Interface <span class="outline">Lab</span></h2>
+            <p class="ds-section-subtitle">Components inherit the original square frame language. Interaction is always visible: hover scans, border lines, animated reveals, and red state feedback.</p>
+          </aside>
+
+          <div class="ds-stack">
+            <div class="ds-component-grid">
+              <article class="ds-component-block ds-reveal">
+                <header class="ds-block-head"><span>Buttons</span><strong>.button / .ds-btn</strong></header>
+                <div class="ds-block-body">
+                  <div class="ds-demo-row">
+                    <button class="button" data-animate="button" data-theme="dark">
+                      <span class="button-content">Primary action</span>
+                      <span class="frame"><span class="frame__line border-top"></span><span class="frame__line border-btm"></span><span class="frame__line border-left"></span><span class="frame__line border-right"></span></span>
+                    </button>
+                    <button class="ds-btn is-cream">Inverse action</button>
+                    <button class="ds-btn is-ghost">Ghost action</button>
+                  </div>
+                  <table class="ds-table">
+                    <tbody>
+                      <tr><th>Spec</th><td>52px min-height, 172px min-width, Zpix 11px, uppercase, 0.1em letter spacing, square frame, optional animated frame lines.</td></tr>
+                      <tr><th>States</th><td>Hover lifts -2px, red shine sweep, red border glow. Active compresses to translateY(0). Disabled uses 45% opacity and removes glow.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="ds-component-block ds-reveal">
+                <header class="ds-block-head"><span>Inputs</span><strong>.ds-input</strong></header>
+                <div class="ds-block-body">
+                  <div class="ds-demo-row">
+                    <input class="ds-input" value="mask_id: tengu_04" aria-label="Example input">
+                    <input class="ds-input" placeholder="enter signal" aria-label="Placeholder input">
+                  </div>
+                  <table class="ds-table">
+                    <tbody>
+                      <tr><th>Spec</th><td>52px height, black translucent fill, cream text, pixel labels, red focus ring and subtle red background.</td></tr>
+                      <tr><th>Rules</th><td>Use uppercase for short operational fields. Use PPMori body text for long-form textareas when readability matters.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="ds-component-block ds-reveal">
+                <header class="ds-block-head"><span>Navbars</span><strong>.ds-header / .nav-link</strong></header>
+                <div class="ds-block-body">
+                  <div class="ds-panel">
+                    <div class="ds-demo-row" style="justify-content:space-between;">
+                      <span class="ds-brand"><span class="ds-brand__mark">UT</span>Header</span>
+                      <span class="ds-badge">Active</span>
+                    </div>
+                  </div>
+                  <table class="ds-table">
+                    <tbody>
+                      <tr><th>Spec</th><td>Fixed or sticky, 64px desktop height, blurred black backdrop, bottom red divider, Zpix links, active underline.</td></tr>
+                      <tr><th>Mobile</th><td>Stacks brand above horizontal scrolling nav. Avoid hamburger unless the information architecture grows beyond six items.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="ds-component-block ds-reveal">
+                <header class="ds-block-head"><span>Badges / tooltips</span><strong>feedback chips</strong></header>
+                <div class="ds-block-body">
+                  <div class="ds-demo-row">
+                    <span class="ds-badge">live</span>
+                    <span class="ds-badge" style="color:var(--ds-green);border-color:rgba(114,255,155,.45);background:rgba(114,255,155,.08);">valid</span>
+                    <span class="ds-tooltip">
+                      <button class="ds-btn is-ghost">hover signal</button>
+                      <span class="ds-tooltip__bubble">Tooltips use clipped corners, red borders, and a short reveal motion.</span>
+                    </span>
+                  </div>
+                  <table class="ds-table">
+                    <tbody>
+                      <tr><th>Badges</th><td>32px min-height, clipped geometry, Zpix 10px, icon dot, color inherits semantic state.</td></tr>
+                      <tr><th>Tooltips</th><td>Appear above trigger with 12px offset, red border, black fill, opacity and translate reveal.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Cards / sections</span><strong>image and system panels</strong></header>
+              <div class="ds-block-body">
+                <div class="ds-card-grid">
+                  <article class="ds-card">
+                    <div class="ds-card__media"><img src="7fb62c3a29ff625a_69810f9f220beb18481f5888_kendo.avif" alt="Kendo visual"></div>
+                    <div class="ds-card__content"><h4>Editorial Card</h4><p>Use for masks, moments, and narrative surfaces. Hover restores color and scales media.</p></div>
+                  </article>
+                  <article class="ds-card">
+                    <div class="ds-card__media"><img src="1b4b2529810bb5e0_69810f9f220beb18481f58bb_noh-l.avif" alt="Noh visual"></div>
+                    <div class="ds-card__content"><h4>System Card</h4><p>Use for specs, diagnostics, and status tiles. Keep radius at zero and borders visible.</p></div>
+                  </article>
+                  <article class="ds-card">
+                    <div class="ds-card__media"><img src="9bcad44235461880_69810f9f220beb18481f594e_tengu.avif" alt="Tengu mask"></div>
+                    <div class="ds-card__content"><h4>Mask Card</h4><p>Use high contrast crops and red signal copy to keep the brand object immediate.</p></div>
+                  </article>
+                </div>
+                <table class="ds-table">
+                  <tbody>
+                    <tr><th>Cards</th><td>1px cream border, black translucent background, no nested cards, media on top, red Zpix title, PPMori body.</td></tr>
+                    <tr><th>Sections</th><td>Full-width bands with animated grid background, at least 100svh for core documentation folds, sticky intro column on desktop.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Modals</span><strong>overlay cards</strong></header>
+              <div class="ds-block-body">
+                <div class="ds-modal-demo">
+                  <div class="ds-modal is-open" data-modal-card>
+                    <div class="ds-modal__media"><img src="ac62fc3b4dabaefb_69810f9f220beb18481f5931_okame.avif" alt="Okame mask"></div>
+                    <div class="ds-modal__body">
+                      <h4>Okame</h4>
+                      <p>Modal surfaces use red borders, black glass, clipped geometry, and a scale plus rise entrance.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="ds-demo-row" style="margin-top:16px;">
+                  <button class="ds-btn" data-modal-toggle>Toggle modal state</button>
+                </div>
+                <table class="ds-table">
+                  <tbody>
+                    <tr><th>Spec</th><td>Max width 380px in demo, 1px red border, black 90% fill, image header optional, open transform scale(1) translateY(0).</td></tr>
+                    <tr><th>Rules</th><td>Use for identity reveal, confirmations, mask details, and high-friction actions. Dim background with animated grid rather than flat overlay.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="icons" data-index="04">
+        <div class="ds-section-bg"></div>
+        <div class="ds-container ds-split">
+          <aside class="ds-sticky ds-reveal">
+            <p class="ds-kicker">Icon language</p>
+            <h2 class="ds-section-title">Sharp <span class="outline">Signals</span></h2>
+            <p class="ds-section-subtitle">Icons should feel like interface hardware: minimal geometry, 2px strokes, red by default, cream when passive, green/gold only for feedback.</p>
+          </aside>
+          <div class="ds-stack">
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Icon set</span><strong>CSS reference shapes</strong></header>
+              <div class="ds-block-body">
+                <div class="ds-icon-grid">
+                  <div class="ds-icon-card"><span class="ds-icon is-eye"></span><span class="ds-icon-label">watch</span></div>
+                  <div class="ds-icon-card"><span class="ds-icon is-grid"></span><span class="ds-icon-label">grid</span></div>
+                  <div class="ds-icon-card"><span class="ds-icon is-bolt"></span><span class="ds-icon-label">signal</span></div>
+                  <div class="ds-icon-card"><span class="ds-icon is-cross"></span><span class="ds-icon-label">close</span></div>
+                  <div class="ds-icon-card"><span class="ds-icon"></span><span class="ds-icon-label">frame</span></div>
+                  <div class="ds-icon-card"><span class="ds-icon" style="color:var(--ds-green);"></span><span class="ds-icon-label">valid</span></div>
+                </div>
+                <table class="ds-table">
+                  <tbody>
+                    <tr><th>Stroke</th><td>2px, square joins, no soft rounded icon containers. Icons may rotate on hover to expose the system's mechanical quality.</td></tr>
+                    <tr><th>Color</th><td>Red for actions and warnings, cream for passive labels, green for success, gold for caution, blue only as glitch offset.</td></tr>
+                    <tr><th>Buttons</th><td>Prefer icon-only controls for obvious commands such as close, next, previous, zoom, scan, download, and reset. Add tooltip labels.</td></tr>
+                    <tr><th>Scale</th><td>16px for dense controls, 24px standard, 46px for showcase cards. Keep touch targets at least 44px.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="motion" data-index="05">
+        <div class="ds-section-bg"></div>
+        <div class="ds-container ds-split">
+          <aside class="ds-sticky ds-reveal">
+            <p class="ds-kicker">Animation grammar</p>
+            <h2 class="ds-section-title">Motion <span class="outline">Rituals</span></h2>
+            <p class="ds-section-subtitle">Every fold repeats the same family of motion: grid drift in the background, reveal on entry, red scans, component hover sweeps, and small floating mask offsets.</p>
+          </aside>
+          <div class="ds-stack">
+            <article class="ds-component-block ds-reveal">
+              <header class="ds-block-head"><span>Reusable animations</span><strong>timing and roles</strong></header>
+              <div class="ds-block-body">
+                <div class="ds-motion-grid">
+                  <div class="ds-motion-card">
+                    <div class="ds-motion-stage"><span class="motion-dot is-float"></span></div>
+                    <div><h4>mask-float</h4><p>4.4s ease-in-out infinite. Used for hero masks, footer masks, and ambient object motion.</p></div>
+                  </div>
+                  <div class="ds-motion-card">
+                    <div class="ds-motion-stage"><span class="motion-dot is-scan"></span></div>
+                    <div><h4>scanner</h4><p>5.8s cubic-bezier. Used as a background sweep and miniature diagnostic pass.</p></div>
+                  </div>
+                  <div class="ds-motion-card">
+                    <div class="ds-motion-stage"><span class="motion-dot is-scramble">TOKYO01</span></div>
+                    <div><h4>scramble / jitter</h4><p>Triggered on hover with ScrambleTextPlugin when available; CSS jitter is the fallback.</p></div>
+                  </div>
+                  <div class="ds-motion-card">
+                    <div class="ds-motion-stage"><span class="motion-dot is-border"></span></div>
+                    <div><h4>border-breathe</h4><p>2s ease-in-out. Used for active panels, focus states, and red system pulses.</p></div>
+                  </div>
+                </div>
+                <table class="ds-table">
+                  <tbody>
+                    <tr><th>Reveal</th><td>.ds-reveal starts at opacity 0 and translateY(36px), enters with 850ms cubic-bezier(0.16, 1, 0.3, 1). Triggered by IntersectionObserver and GSAP-compatible.</td></tr>
+                    <tr><th>Hover</th><td>Buttons and panels use 350-650ms transitions, red line sweeps, no bounce. Motion is sharp, deliberate, and technical.</td></tr>
+                    <tr><th>Background</th><td>Grid drift loops at 18s linear. Section plasma shifts at 12s alternate. Scanlines remain subtle to preserve readability.</td></tr>
+                    <tr><th>Reduced motion</th><td>For implementation, disable long-running orbit, scan, and float animations under prefers-reduced-motion and retain static red borders.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ds-footer">
+      <div class="ds-section-bg"></div>
+      <h2 class="ds-footer__title ds-reveal">TOKYO SYSTEM</h2>
+      <div class="ds-footer__masks" aria-hidden="true">
+        <img src="080bde4df5d0d5e6_69810f9f220beb18481f5951_oni-p.avif" alt="">
+        <img src="3a2914aacbc71e3e_69810f9f220beb18481f594f_hanny.avif" alt="">
+        <img src="67e7f41ec38c5c0b_69810f9f220beb18481f594d_tengu.avif" alt="">
+        <img src="4d78117b70484315_69810f9f220beb18481f5949_hyott.avif" alt="">
+        <img src="6de1d4a7fd46c29c_69810f9f220beb18481f5946_namah.avif" alt="">
+      </div>
+    </footer>
+  </div>
+
+  <script src="f7f6a5894f1d19dd_jquery-3.5.1.min.dc5e7f18c8.js"></script>
+  <script src="b216c8122377d9b9_gsap.min.js"></script>
+  <script src="f118ac1dd8d3c8d1_ScrollTrigger.min.js"></script>
+  <script src="206e351b5dc4035d_SplitText.min.js"></script>
+  <script src="e19a02151657ef98_ScrambleTextPlugin.min.js"></script>
+  <script src="6cda2b1ace4a3d67_lenis.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.addEventListener("pointermove", function (event) {
+        document.documentElement.style.setProperty("--mx", event.clientX + "px");
+        document.documentElement.style.setProperty("--my", event.clientY + "px");
+      });
+
+      if (window.Lenis) {
+        var lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      var reveals = document.querySelectorAll(".ds-reveal");
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      reveals.forEach(function (node) { revealObserver.observe(node); });
+
+      var links = document.querySelectorAll(".ds-nav .nav-link");
+      var sections = document.querySelectorAll(".ds-hero, .ds-section");
+      var navObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (link) {
+            link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        });
+      }, { threshold: 0.28 });
+      sections.forEach(function (section) { navObserver.observe(section); });
+
+      links.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      var modalToggle = document.querySelector("[data-modal-toggle]");
+      var modalCard = document.querySelector("[data-modal-card]");
+      if (modalToggle && modalCard) {
+        modalToggle.addEventListener("click", function () {
+          modalCard.classList.toggle("is-open");
+        });
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(".ds-orbit__core", {
+          y: -10,
+          duration: 3.2,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut"
+        });
+        gsap.utils.toArray(".ds-panel, .ds-component-block, .ds-card").forEach(function (panel) {
+          gsap.fromTo(panel, { opacity: 0.72 }, {
+            opacity: 1,
+            scrollTrigger: { trigger: panel, start: "top 85%", end: "bottom 30%", scrub: true }
+          });
+        });
+      }
+
+      if (window.gsap && window.ScrambleTextPlugin) {
+        gsap.registerPlugin(ScrambleTextPlugin);
+        document.querySelectorAll(".ds-glitch").forEach(function (node) {
+          var text = node.textContent;
+          node.addEventListener("mouseenter", function () {
+            gsap.to(node, {
+              duration: 0.65,
+              scrambleText: { text: text, chars: "TOKYO01", speed: 0.55 }
+            });
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
